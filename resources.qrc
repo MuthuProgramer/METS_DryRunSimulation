@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/MapView.qml</file>
+        <file>qml/AircraftItem.qml</file>
+        <file>qml/EmitterRangeRings.qml</file>
+        <file>qml/MapToolbar.qml</file>
+        <file>qml/RWRingsCanvas.qml</file>
+        <file>icons/emitter.png</file>
+        <file>icons/Fighter.png</file>
+        <file>icons/EmitterMarker.png</file>
+    </qresource>
+</RCC>
