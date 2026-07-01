@@ -8,5 +8,6 @@
         <file>icons/emitter.png</file>
         <file>icons/Fighter.png</file>
         <file>icons/EmitterMarker.png</file>
+        <file>icons/app_ew.png</file>
     </qresource>
 </RCC>

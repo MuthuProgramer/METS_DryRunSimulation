@@ -1,4 +1,5 @@
 #include <QApplication>
+#include <QIcon>
 #include "mainwindow.h"
 
 /**
@@ -18,6 +19,9 @@ int main(int argc, char *argv[])
 //    app.setOrganizationName("DTARANG");
     app.setApplicationName("METS Dry Run Simulation");
     app.setApplicationVersion("1.0.0");
+
+    // Application / window / taskbar icon (EW radar theme)
+    app.setWindowIcon(QIcon(":/icons/app_ew.png"));
 
     // Create and show main window
     MainWindow window;

@@ -72,8 +72,10 @@ double CDP_FlightController::totalDistance() const
 
 void CDP_FlightController::setSpeed(double speed)
 {
-    if (speed > 0)
+    if (speed > 0) {
         m_speed = speed;
+        emit speedChanged();
+    }
 }
 
 void CDP_FlightController::startFlight()

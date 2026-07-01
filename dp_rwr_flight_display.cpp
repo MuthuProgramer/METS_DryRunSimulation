@@ -259,11 +259,12 @@ void dp_rwr_flight_display::DP_RWR_Bitmap_DrawDynamicScreen()
             }
         }
 
-        /* Pick a DRAWABLE special-symbol code for this emitter. The symbol shapes
-           handled by DP_RWR_Bitmap_Draw_Threat_Symbol are codes 42..63, held in
-           m_arrusSpecialSymbolCodes[]. Indexing the library by the raw emitter
-           index gives code 0..N (no shape in the switch) -> only a blank circle. */
-        unsigned short usSymCode = g_SDP_ASPJ_Handle.m_arrusSpecialSymbolCodes[usEmitterIdx % DP_RWR_MAX_NUM_OF_SPECIAL_SYMBOLS];
+        /* Show a simple TEXT label (A, B, C ...) from the CSV instead of a vector
+           shape. In dp_rwr_threat_symbol_info.csv letters A..Z live at symbol
+           codes 15..40. Codes outside the shape range (42..63) fall to the
+           default case of DP_RWR_Bitmap_Draw_Threat_Symbol, which renders the
+           CSV text (arrcEmitterSymbol). So map emitter 0->'A', 1->'B', ... */
+        unsigned short usSymCode = 15 + (usEmitterIdx % 26);   // 15='A' ... 40='Z'
 
         m_S_RWRThreatList.arrS_RWRThreatSymbolInfo[ulThreatCount].fAngle = pEmt->m_fdEmitterAngle;
         m_S_RWRThreatList.arrS_RWRThreatSymbolInfo[ulThreatCount].fRange = dNormRange;

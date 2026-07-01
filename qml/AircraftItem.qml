@@ -72,48 +72,6 @@ Item {
         }
     }
 
-//    Canvas {
-//        id: fallbackCanvas
-//        anchors.fill: parent
-//        visible: aircraftImage.status === Image.Error
-
-//        onPaint: {
-//            var ctx = getContext("2d");
-//            var w = width;
-//            var h = height;
-
-//            //ctx.clearRect(0, 0, w, h);
-
-//            // Shadow
-//            //ctx.shadowColor = "rgba(0,0,0,0.4)";
-//            ctx.shadowBlur = 6;
-//            ctx.shadowOffsetX = 2;
-//            ctx.shadowOffsetY = 2;
-
-//            //ctx.fillStyle = "#e74c3c";
-//            ctx.strokeStyle = "#c0392b";
-//            ctx.lineWidth = 2;
-//            ctx.lineJoin = "round";
-
-//            ctx.beginPath();
-//            ctx.moveTo(w / 2, 4);
-//            ctx.lineTo(w - 8, h - 6);
-//            ctx.lineTo(w / 2, h - 14);
-//            ctx.lineTo(8, h - 6);
-//            ctx.closePath();
-//            ctx.fill();
-//            ctx.stroke();
-
-//            //ctx.shadowColor = "transparent";
-//           // ctx.fillStyle = "#ecf0f1";
-//            ctx.beginPath();
-//            ctx.moveTo(w / 2, 12);
-//            ctx.lineTo(w / 2 + 4, 18);
-//            ctx.lineTo(w / 2 - 4, 18);
-//            ctx.closePath();
-//            ctx.fill();
-//        }
-//    }
 }
 
 

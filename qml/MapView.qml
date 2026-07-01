@@ -384,7 +384,7 @@ Rectangle {
             model: emitterModel
             delegate: MapCircle {
                 center: model.coordinate
-                radius: 20000   // 20 km emitter range
+                radius: (model.range > 0 ? model.range : 20) * 1000   // per-emitter CSV range (km → m)
                 color: flightController.isFlying ? Qt.rgba(1.0, 0.0, 0.0, 0.15) : "transparent"
                 border.width: 2
                 border.color: "red"
@@ -582,7 +582,7 @@ Rectangle {
 
             Text {
                 text: qsTr("HDG: ") + flightController.aircraftBearing.toFixed(1) + "°  |  " +
-                      qsTr("Progress: ") + flightController.progressPercent.toFixed(1) + "%"
+                      qsTr("Speed: ") + flightController.speed.toFixed(0) + " m/s"
                 color: "#27ae60"
                 font.pixelSize: 10
                 font.family: "Consolas, monospace"

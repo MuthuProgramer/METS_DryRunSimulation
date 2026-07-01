@@ -95,3 +95,7 @@ else: SOURCES += DP_LocationFixing_Pro_posix.cpp
 
 INCLUDEPATH += $$PWD/LFLIB
 DEPENDPATH += $$PWD/LFLIB
+
+# Application (exe) icon — EW radar theme
+win32:  RC_ICONS = icons/app_ew.ico
+macx:   ICON     = icons/app_ew.icns

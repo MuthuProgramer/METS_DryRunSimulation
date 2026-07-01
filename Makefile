@@ -489,6 +489,7 @@ qrc_resources.cpp: resources.qrc \
 		qml/MapView.qml \
 		qml/EmitterRangeRings.qml \
 		icons/emitter.png \
+		icons/app_ew.png \
 		icons/Fighter.png \
 		icons/EmitterMarker.png
 	/usr/lib/qt5/bin/rcc -name resources resources.qrc -o qrc_resources.cpp
@@ -10542,11 +10543,12 @@ main.o: main.cpp /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtouchdevice.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qguiapplication.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qinputmethod.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QIcon \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qicon.h \
 		mainwindow.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qicon.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStackedWidget \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedwidget.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qframe.h \

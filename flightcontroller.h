@@ -20,6 +20,7 @@ class CDP_FlightController : public QObject
     Q_PROPERTY(double progressPercent READ progressPercent NOTIFY progressPercentChanged)
     Q_PROPERTY(double totalDistance READ totalDistance NOTIFY totalDistanceChanged)
     Q_PROPERTY(int currentSegment READ currentSegment NOTIFY currentSegmentChanged)
+    Q_PROPERTY(double speed READ speed NOTIFY speedChanged)
 
 public:
     explicit CDP_FlightController(QObject *parent = nullptr);
@@ -53,6 +54,7 @@ public:
 
 
     int currentSegment() const { return m_currentSegment; }
+    double speed() const { return m_speed; }
 
     int m_currentSegment;
 
@@ -66,6 +68,7 @@ signals:
     void isFlyingChanged();
     void progressPercentChanged();
     void totalDistanceChanged();
+    void speedChanged();
 
     void Sig_PrintLog(QString in_qsMessage, short in_sStatus);
     void Sig_updateEmitterDetailsToTable(S_DP_ASPJ_EMIT_WITHIN_RANGE *in_sEmiDetWithinRange, int in_iCurrentSegment, int in_iCurrEmitterCnt);
