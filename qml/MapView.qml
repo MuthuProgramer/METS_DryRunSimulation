@@ -191,9 +191,12 @@ Rectangle {
         center: _mapCenter
         zoomLevel: _mapZoom
 
-        // When flying, follow the aircraft; otherwise use the fitted bounding-box
-        // centre (mapLat/mapLng) so the whole path stays framed.
-        property var _mapCenter: flightController.isFlying ? flightController.aircraftPosition : QtPositioning.coordinate(mapLat, mapLng)
+        // While flying OR paused mid-flight, keep the map on the aircraft so it
+        // doesn't jump away when paused. Only use the fitted bounding-box centre
+        // when parked at the very start.
+        property var _mapCenter: (flightController.isFlying || flightController.progressPercent > 0)
+                                 ? flightController.aircraftPosition
+                                 : QtPositioning.coordinate(mapLat, mapLng)
         property real _mapZoom: mapZoom
 
         minimumZoomLevel: 3
@@ -340,7 +343,11 @@ Rectangle {
         MapQuickItem {
             id: aircraftGroup
             z: 100
-            coordinate: flightController.isFlying ? flightController.aircraftPosition : (flightController.flightPath.length > 0 ? flightController.flightPath[0] : QtPositioning.coordinate(mapLat, mapLng))
+            // While flying OR paused mid-flight (progress > 0) show the aircraft's
+            // real position; only when parked at the very start use waypoint 0.
+            coordinate: (flightController.isFlying || flightController.progressPercent > 0)
+                        ? flightController.aircraftPosition
+                        : (flightController.flightPath.length > 0 ? flightController.flightPath[0] : QtPositioning.coordinate(mapLat, mapLng))
             anchorPoint.x: aircraftGroupItem.width / 2
             anchorPoint.y: aircraftGroupItem.height / 2
             visible: flightController.flightPath.length > 0
@@ -359,6 +366,7 @@ Rectangle {
                     ringCoordinate: flightController.aircraftPosition
                     emitterName: "MIG29K"
                     visible: aircraftRingsVisible
+                    pulseEnabled: flightController.isFlying   // pulse only while flying
                 }
 
                 // Aircraft in front, centered
@@ -383,17 +391,40 @@ Rectangle {
         MapItemView {
             model: emitterModel
             delegate: MapCircle {
+                id: emitRing
                 center: model.coordinate
                 radius: (model.range > 0 ? model.range : 20) * 1000   // per-emitter CSV range (km → m)
-                color: flightController.isFlying ? Qt.rgba(1.0, 0.0, 0.0, 0.15) : "transparent"
-                border.width: 2
-                border.color: "red"
+
+                // --- Proximity threat escalation ---
+                // closeness: 0 at the edge of range, 1 at the emitter.
+                property real rngM: (model.range > 0 ? model.range : 20) * 1000
+                property real acDist: (flightController.aircraftPosition && flightController.aircraftPosition.isValid)
+                                      ? model.coordinate.distanceTo(flightController.aircraftPosition) : rngM
+                property real closeness: Math.max(0, Math.min(1, 1 - acDist / rngM))
+                // amber/orange when far → pure red when near
+                property color threatColor: Qt.rgba(1.0, 0.72 * (1.0 - closeness), 0.0, 1.0)
+                // pulse cadence speeds up as the aircraft closes (700ms → 250ms)
+                property int pulseMs: Math.round(700 - closeness * 450)
+                property real pulse: 0.0
+
+                SequentialAnimation on pulse {
+                    running: emitRing.visible
+                    loops: Animation.Infinite
+                    NumberAnimation { from: 0.0; to: 1.0; duration: emitRing.pulseMs; easing.type: Easing.InOutQuad }
+                    NumberAnimation { from: 1.0; to: 0.0; duration: emitRing.pulseMs; easing.type: Easing.InOutQuad }
+                }
+
+                color: Qt.rgba(threatColor.r, threatColor.g, threatColor.b, 0.10 + pulse * 0.20)
+                border.color: threatColor
+                border.width: 2 + pulse * 2.5
                 visible: {
                     if (!emittersVisible)
                         return false
 
+                    // Show the range ring ONLY when this emitter is detected while
+                    // flying. Hidden at init, when parked/paused, and after landing.
                     if (!flightController.isFlying)
-                        return true
+                        return false
 
                     // Force re-eval every 50ms while flying
                     var seg = flightController.currentSegment
@@ -405,10 +436,11 @@ Rectangle {
 
         // --------------------------------------------------------
         // LAYER 6: AIRCRAFT RANGE RINGS (green) — concentric circles + labels
-        // Visible only when aircraft is NOT flying
+        // Visible only when parked at the very start (not flying and not paused
+        // mid-flight); otherwise LAYER 4 draws the rings around the aircraft.
         // --------------------------------------------------------
         MapItemView {
-            model: flightController.isFlying ? [] : ([1])
+            model: (!flightController.isFlying && flightController.progressPercent <= 0) ? [1] : []
             delegate: MapQuickItem {
                 coordinate: flightController.flightPath.length > 0 ? flightController.flightPath[0] : QtPositioning.coordinate(mapLat, mapLng)
                 anchorPoint.x: aircraftRingsGroup.width / 2
@@ -427,6 +459,7 @@ Rectangle {
                         color: "#2ecc71"
                         name: "Aircraft"
                         mapRef: mapView
+                        pulseEnabled: false   // parked rings (shown when not flying) don't pulse
                     }
                 }
             }

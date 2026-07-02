@@ -90,15 +90,24 @@ void CDP_FlightController::startFlight()
         return;
     }
 
+    // Start fresh only when at the very beginning or when the previous flight
+    // already finished; otherwise RESUME from the current (paused) position so
+    // Stop -> Start continues from where it left off without losing live values.
+    bool atStart   = (m_currentSegment == 0 && m_segmentProgress <= 0.0);
+    bool completed = (progressPercent() >= 99.9);
+
+    if (atStart || completed) {
+        m_currentSegment = 0;
+        m_segmentProgress = 0.0;
+        m_completedDistance = 0.0;
+        m_aircraftPosition = m_flightPath.first();
+        emit currentSegmentChanged();
+        emit aircraftPositionChanged();
+        emit progressPercentChanged();
+    }
+
     m_isFlying = true;
-    m_currentSegment = 0;
-    m_segmentProgress = 0.0;
-    m_completedDistance = 0.0;
-    m_aircraftPosition = m_flightPath.first();
-    emit currentSegmentChanged();
-    emit aircraftPositionChanged();
     emit isFlyingChanged();
-    emit progressPercentChanged();
     m_timer->start();
 }
 
