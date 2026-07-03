@@ -30,7 +30,7 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit MainWindow(QWidget *parent = nullptr);
+    explicit MainWindow(QWidget *in_pqParent = nullptr);
     ~MainWindow();
 
     QByteArray      cm_qbarrDefaultState;             /*!< Default (UI) dock layout state */

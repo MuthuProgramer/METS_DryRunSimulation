@@ -23,8 +23,8 @@ QT_BEGIN_MOC_NAMESPACE
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 struct qt_meta_stringdata_CDP_FlightController_t {
-    QByteArrayData data[60];
-    char stringdata0[902];
+    QByteArrayData data[62];
+    char stringdata0[915];
 };
 #define QT_MOC_LITERAL(idx, ofs, len) \
     Q_STATIC_BYTE_ARRAY_DATA_HEADER_INITIALIZER_WITH_OFFSET(len, \
@@ -68,31 +68,33 @@ QT_MOC_LITERAL(31, 518, 14), // "flushWaypoints"
 QT_MOC_LITERAL(32, 533, 14), // "clearWaypoints"
 QT_MOC_LITERAL(33, 548, 8), // "setSpeed"
 QT_MOC_LITERAL(34, 557, 5), // "speed"
-QT_MOC_LITERAL(35, 563, 16), // "autoFitMapToPath"
-QT_MOC_LITERAL(36, 580, 15), // "QGeoCoordinate&"
-QT_MOC_LITERAL(37, 596, 9), // "outCenter"
-QT_MOC_LITERAL(38, 606, 7), // "double&"
-QT_MOC_LITERAL(39, 614, 7), // "outZoom"
-QT_MOC_LITERAL(40, 622, 19), // "autoFitMapToPathQml"
-QT_MOC_LITERAL(41, 642, 17), // "isEmitterDetected"
-QT_MOC_LITERAL(42, 660, 10), // "emitterLat"
-QT_MOC_LITERAL(43, 671, 10), // "emitterLng"
-QT_MOC_LITERAL(44, 682, 15), // "emitterDistance"
-QT_MOC_LITERAL(45, 698, 14), // "emitterBearing"
-QT_MOC_LITERAL(46, 713, 12), // "nextWaypoint"
-QT_MOC_LITERAL(47, 726, 12), // "prevWaypoint"
-QT_MOC_LITERAL(48, 739, 13), // "seekToPercent"
-QT_MOC_LITERAL(49, 753, 7), // "percent"
-QT_MOC_LITERAL(50, 761, 10), // "flightPath"
-QT_MOC_LITERAL(51, 772, 13), // "completedPath"
-QT_MOC_LITERAL(52, 786, 13), // "remainingPath"
-QT_MOC_LITERAL(53, 800, 16), // "aircraftPosition"
-QT_MOC_LITERAL(54, 817, 14), // "QGeoCoordinate"
-QT_MOC_LITERAL(55, 832, 15), // "aircraftBearing"
-QT_MOC_LITERAL(56, 848, 8), // "isFlying"
-QT_MOC_LITERAL(57, 857, 15), // "progressPercent"
-QT_MOC_LITERAL(58, 873, 13), // "totalDistance"
-QT_MOC_LITERAL(59, 887, 14) // "currentSegment"
+QT_MOC_LITERAL(35, 563, 7), // "setLoop"
+QT_MOC_LITERAL(36, 571, 4), // "loop"
+QT_MOC_LITERAL(37, 576, 16), // "autoFitMapToPath"
+QT_MOC_LITERAL(38, 593, 15), // "QGeoCoordinate&"
+QT_MOC_LITERAL(39, 609, 9), // "outCenter"
+QT_MOC_LITERAL(40, 619, 7), // "double&"
+QT_MOC_LITERAL(41, 627, 7), // "outZoom"
+QT_MOC_LITERAL(42, 635, 19), // "autoFitMapToPathQml"
+QT_MOC_LITERAL(43, 655, 17), // "isEmitterDetected"
+QT_MOC_LITERAL(44, 673, 10), // "emitterLat"
+QT_MOC_LITERAL(45, 684, 10), // "emitterLng"
+QT_MOC_LITERAL(46, 695, 15), // "emitterDistance"
+QT_MOC_LITERAL(47, 711, 14), // "emitterBearing"
+QT_MOC_LITERAL(48, 726, 12), // "nextWaypoint"
+QT_MOC_LITERAL(49, 739, 12), // "prevWaypoint"
+QT_MOC_LITERAL(50, 752, 13), // "seekToPercent"
+QT_MOC_LITERAL(51, 766, 7), // "percent"
+QT_MOC_LITERAL(52, 774, 10), // "flightPath"
+QT_MOC_LITERAL(53, 785, 13), // "completedPath"
+QT_MOC_LITERAL(54, 799, 13), // "remainingPath"
+QT_MOC_LITERAL(55, 813, 16), // "aircraftPosition"
+QT_MOC_LITERAL(56, 830, 14), // "QGeoCoordinate"
+QT_MOC_LITERAL(57, 845, 15), // "aircraftBearing"
+QT_MOC_LITERAL(58, 861, 8), // "isFlying"
+QT_MOC_LITERAL(59, 870, 15), // "progressPercent"
+QT_MOC_LITERAL(60, 886, 13), // "totalDistance"
+QT_MOC_LITERAL(61, 900, 14) // "currentSegment"
 
     },
     "CDP_FlightController\0flightPathChanged\0"
@@ -109,9 +111,9 @@ QT_MOC_LITERAL(59, 887, 14) // "currentSegment"
     "stopFlight\0resetFlight\0addWaypoint\0"
     "addWaypoints\0QList<QGeoCoordinate>\0"
     "waypoints\0flushWaypoints\0clearWaypoints\0"
-    "setSpeed\0speed\0autoFitMapToPath\0"
-    "QGeoCoordinate&\0outCenter\0double&\0"
-    "outZoom\0autoFitMapToPathQml\0"
+    "setSpeed\0speed\0setLoop\0loop\0"
+    "autoFitMapToPath\0QGeoCoordinate&\0"
+    "outCenter\0double&\0outZoom\0autoFitMapToPathQml\0"
     "isEmitterDetected\0emitterLat\0emitterLng\0"
     "emitterDistance\0emitterBearing\0"
     "nextWaypoint\0prevWaypoint\0seekToPercent\0"
@@ -129,48 +131,49 @@ static const uint qt_meta_data_CDP_FlightController[] = {
        8,       // revision
        0,       // classname
        0,    0, // classinfo
-      30,   14, // methods
-      10,  234, // properties
+      31,   14, // methods
+      10,  242, // properties
        0,    0, // enums/sets
        0,    0, // constructors
        0,       // flags
       12,       // signalCount
 
  // signals: name, argc, parameters, tag, flags
-       1,    0,  164,    2, 0x06 /* Public */,
-       3,    0,  165,    2, 0x06 /* Public */,
-       4,    0,  166,    2, 0x06 /* Public */,
-       5,    0,  167,    2, 0x06 /* Public */,
-       6,    0,  168,    2, 0x06 /* Public */,
-       7,    0,  169,    2, 0x06 /* Public */,
-       8,    0,  170,    2, 0x06 /* Public */,
-       9,    0,  171,    2, 0x06 /* Public */,
-      10,    0,  172,    2, 0x06 /* Public */,
-      11,    0,  173,    2, 0x06 /* Public */,
-      12,    2,  174,    2, 0x06 /* Public */,
-      15,    3,  179,    2, 0x06 /* Public */,
+       1,    0,  169,    2, 0x06 /* Public */,
+       3,    0,  170,    2, 0x06 /* Public */,
+       4,    0,  171,    2, 0x06 /* Public */,
+       5,    0,  172,    2, 0x06 /* Public */,
+       6,    0,  173,    2, 0x06 /* Public */,
+       7,    0,  174,    2, 0x06 /* Public */,
+       8,    0,  175,    2, 0x06 /* Public */,
+       9,    0,  176,    2, 0x06 /* Public */,
+      10,    0,  177,    2, 0x06 /* Public */,
+      11,    0,  178,    2, 0x06 /* Public */,
+      12,    2,  179,    2, 0x06 /* Public */,
+      15,    3,  184,    2, 0x06 /* Public */,
 
  // slots: name, argc, parameters, tag, flags
-      20,    0,  186,    2, 0x08 /* Private */,
+      20,    0,  191,    2, 0x08 /* Private */,
 
  // methods: name, argc, parameters, tag, flags
-      21,    2,  187,    2, 0x02 /* Public */,
-      24,    0,  192,    2, 0x02 /* Public */,
-      25,    0,  193,    2, 0x02 /* Public */,
-      26,    0,  194,    2, 0x02 /* Public */,
-      27,    2,  195,    2, 0x02 /* Public */,
-      28,    1,  200,    2, 0x02 /* Public */,
-      31,    0,  203,    2, 0x02 /* Public */,
-      32,    0,  204,    2, 0x02 /* Public */,
-      33,    1,  205,    2, 0x02 /* Public */,
-      35,    2,  208,    2, 0x02 /* Public */,
-      40,    0,  213,    2, 0x02 /* Public */,
-      41,    2,  214,    2, 0x02 /* Public */,
-      44,    2,  219,    2, 0x02 /* Public */,
-      45,    2,  224,    2, 0x02 /* Public */,
-      46,    0,  229,    2, 0x02 /* Public */,
-      47,    0,  230,    2, 0x02 /* Public */,
-      48,    1,  231,    2, 0x02 /* Public */,
+      21,    2,  192,    2, 0x02 /* Public */,
+      24,    0,  197,    2, 0x02 /* Public */,
+      25,    0,  198,    2, 0x02 /* Public */,
+      26,    0,  199,    2, 0x02 /* Public */,
+      27,    2,  200,    2, 0x02 /* Public */,
+      28,    1,  205,    2, 0x02 /* Public */,
+      31,    0,  208,    2, 0x02 /* Public */,
+      32,    0,  209,    2, 0x02 /* Public */,
+      33,    1,  210,    2, 0x02 /* Public */,
+      35,    1,  213,    2, 0x02 /* Public */,
+      37,    2,  216,    2, 0x02 /* Public */,
+      42,    0,  221,    2, 0x02 /* Public */,
+      43,    2,  222,    2, 0x02 /* Public */,
+      46,    2,  227,    2, 0x02 /* Public */,
+      47,    2,  232,    2, 0x02 /* Public */,
+      48,    0,  237,    2, 0x02 /* Public */,
+      49,    0,  238,    2, 0x02 /* Public */,
+      50,    1,  239,    2, 0x02 /* Public */,
 
  // signals: parameters
     QMetaType::Void,
@@ -199,25 +202,26 @@ static const uint qt_meta_data_CDP_FlightController[] = {
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void, QMetaType::Double,   34,
-    QMetaType::Void, 0x80000000 | 36, 0x80000000 | 38,   37,   39,
+    QMetaType::Void, QMetaType::Bool,   36,
+    QMetaType::Void, 0x80000000 | 38, 0x80000000 | 40,   39,   41,
     QMetaType::QVariant,
-    QMetaType::Bool, QMetaType::Double, QMetaType::Double,   42,   43,
-    QMetaType::Double, QMetaType::Double, QMetaType::Double,   42,   43,
-    QMetaType::Double, QMetaType::Double, QMetaType::Double,   42,   43,
+    QMetaType::Bool, QMetaType::Double, QMetaType::Double,   44,   45,
+    QMetaType::Double, QMetaType::Double, QMetaType::Double,   44,   45,
+    QMetaType::Double, QMetaType::Double, QMetaType::Double,   44,   45,
     QMetaType::Void,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Double,   49,
+    QMetaType::Void, QMetaType::Double,   51,
 
  // properties: name, type, flags
-      50, QMetaType::QVariantList, 0x00495001,
-      51, QMetaType::QVariantList, 0x00495001,
       52, QMetaType::QVariantList, 0x00495001,
-      53, 0x80000000 | 54, 0x00495009,
-      55, QMetaType::Double, 0x00495001,
-      56, QMetaType::Bool, 0x00495001,
+      53, QMetaType::QVariantList, 0x00495001,
+      54, QMetaType::QVariantList, 0x00495001,
+      55, 0x80000000 | 56, 0x00495009,
       57, QMetaType::Double, 0x00495001,
-      58, QMetaType::Double, 0x00495001,
-      59, QMetaType::Int, 0x00495001,
+      58, QMetaType::Bool, 0x00495001,
+      59, QMetaType::Double, 0x00495001,
+      60, QMetaType::Double, 0x00495001,
+      61, QMetaType::Int, 0x00495001,
       34, QMetaType::Double, 0x00495001,
 
  // properties: notify_signal_id
@@ -263,18 +267,19 @@ void CDP_FlightController::qt_static_metacall(QObject *_o, QMetaObject::Call _c,
         case 19: _t->flushWaypoints(); break;
         case 20: _t->clearWaypoints(); break;
         case 21: _t->setSpeed((*reinterpret_cast< double(*)>(_a[1]))); break;
-        case 22: _t->autoFitMapToPath((*reinterpret_cast< QGeoCoordinate(*)>(_a[1])),(*reinterpret_cast< double(*)>(_a[2]))); break;
-        case 23: { QVariant _r = _t->autoFitMapToPathQml();
+        case 22: _t->setLoop((*reinterpret_cast< bool(*)>(_a[1]))); break;
+        case 23: _t->autoFitMapToPath((*reinterpret_cast< QGeoCoordinate(*)>(_a[1])),(*reinterpret_cast< double(*)>(_a[2]))); break;
+        case 24: { QVariant _r = _t->autoFitMapToPathQml();
             if (_a[0]) *reinterpret_cast< QVariant*>(_a[0]) = std::move(_r); }  break;
-        case 24: { bool _r = _t->isEmitterDetected((*reinterpret_cast< double(*)>(_a[1])),(*reinterpret_cast< double(*)>(_a[2])));
+        case 25: { bool _r = _t->isEmitterDetected((*reinterpret_cast< double(*)>(_a[1])),(*reinterpret_cast< double(*)>(_a[2])));
             if (_a[0]) *reinterpret_cast< bool*>(_a[0]) = std::move(_r); }  break;
-        case 25: { double _r = _t->emitterDistance((*reinterpret_cast< double(*)>(_a[1])),(*reinterpret_cast< double(*)>(_a[2])));
+        case 26: { double _r = _t->emitterDistance((*reinterpret_cast< double(*)>(_a[1])),(*reinterpret_cast< double(*)>(_a[2])));
             if (_a[0]) *reinterpret_cast< double*>(_a[0]) = std::move(_r); }  break;
-        case 26: { double _r = _t->emitterBearing((*reinterpret_cast< double(*)>(_a[1])),(*reinterpret_cast< double(*)>(_a[2])));
+        case 27: { double _r = _t->emitterBearing((*reinterpret_cast< double(*)>(_a[1])),(*reinterpret_cast< double(*)>(_a[2])));
             if (_a[0]) *reinterpret_cast< double*>(_a[0]) = std::move(_r); }  break;
-        case 27: _t->nextWaypoint(); break;
-        case 28: _t->prevWaypoint(); break;
-        case 29: _t->seekToPercent((*reinterpret_cast< double(*)>(_a[1]))); break;
+        case 28: _t->nextWaypoint(); break;
+        case 29: _t->prevWaypoint(); break;
+        case 30: _t->seekToPercent((*reinterpret_cast< double(*)>(_a[1]))); break;
         default: ;
         }
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
@@ -435,13 +440,13 @@ int CDP_FlightController::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 30)
+        if (_id < 31)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 30;
+        _id -= 31;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 30)
+        if (_id < 31)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 30;
+        _id -= 31;
     }
 #ifndef QT_NO_PROPERTIES
     else if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty

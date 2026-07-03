@@ -26,11 +26,11 @@ class CDP_FlightPlaybackControl : public QDockWidget
 {
     Q_OBJECT
 public:
-    explicit CDP_FlightPlaybackControl(QWidget *parent = nullptr);
+    explicit CDP_FlightPlaybackControl(QWidget *in_pqParent = nullptr);
 
     // Bind (or rebind) the transport controls to a controller.
     // Pass nullptr to detach and disable the controls.
-    void setController(CDP_FlightController *controller);
+    void setController(CDP_FlightController *in_pcController);
     CDP_FlightController *controller() const { return m_controller; }
 
 private slots:
@@ -46,6 +46,7 @@ private:
     QPushButton *m_btnPlay = nullptr;
     QPushButton *m_btnStop = nullptr;
     QPushButton *m_btnNext = nullptr;
+    QPushButton *m_btnLoop = nullptr;
     QSlider     *m_progressSlider = nullptr;
     QLabel      *m_progressLabel = nullptr;
 };

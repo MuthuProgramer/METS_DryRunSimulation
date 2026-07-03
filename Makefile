@@ -53,7 +53,9 @@ OBJECTS_DIR   = ./
 ####### Files
 
 SOURCES       = DP_EmitterRelParam.cpp \
+		dp_aspj_emitter_component.cpp \
 		dp_aspj_flightPlaybackControl.cpp \
+		dp_aspj_flight_component.cpp \
 		dp_aspj_loadsettings.cpp \
 		dp_aspj_map.cpp \
 		dp_rwr_flight_display.cpp \
@@ -63,19 +65,19 @@ SOURCES       = DP_EmitterRelParam.cpp \
 		dp_symbol_draw_polar_plot.cpp \
 		main.cpp \
 		mainwindow.cpp \
-		emittermodel.cpp \
-		flightcontroller.cpp \
 		DP_LocationFixing_Pro_posix.cpp qrc_resources.cpp \
+		moc_dp_aspj_emitter_component.cpp \
 		moc_dp_aspj_flightPlaybackControl.cpp \
+		moc_dp_aspj_flight_component.cpp \
 		moc_dp_aspj_loadsettings.cpp \
 		moc_dp_aspj_map.cpp \
 		moc_dp_rwr_flight_display.cpp \
 		moc_dp_rwr_polarplot_power_vs_doa.cpp \
-		moc_mainwindow.cpp \
-		moc_emittermodel.cpp \
-		moc_flightcontroller.cpp
+		moc_mainwindow.cpp
 OBJECTS       = DP_EmitterRelParam.o \
+		dp_aspj_emitter_component.o \
 		dp_aspj_flightPlaybackControl.o \
+		dp_aspj_flight_component.o \
 		dp_aspj_loadsettings.o \
 		dp_aspj_map.o \
 		dp_rwr_flight_display.o \
@@ -85,18 +87,16 @@ OBJECTS       = DP_EmitterRelParam.o \
 		dp_symbol_draw_polar_plot.o \
 		main.o \
 		mainwindow.o \
-		emittermodel.o \
-		flightcontroller.o \
 		DP_LocationFixing_Pro_posix.o \
 		qrc_resources.o \
+		moc_dp_aspj_emitter_component.o \
 		moc_dp_aspj_flightPlaybackControl.o \
+		moc_dp_aspj_flight_component.o \
 		moc_dp_aspj_loadsettings.o \
 		moc_dp_aspj_map.o \
 		moc_dp_rwr_flight_display.o \
 		moc_dp_rwr_polarplot_power_vs_doa.o \
-		moc_mainwindow.o \
-		moc_emittermodel.o \
-		moc_flightcontroller.o
+		moc_mainwindow.o
 DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/common/unix.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/common/linux.conf \
@@ -199,7 +199,9 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		DP_LocationFixing_Pro.h \
 		DP_Types.h \
 		dp_aspj_comm.h \
+		dp_aspj_emitter_component.h \
 		dp_aspj_flightPlaybackControl.h \
+		dp_aspj_flight_component.h \
 		dp_aspj_loadsettings.h \
 		dp_aspj_macros.h \
 		dp_aspj_map.h \
@@ -208,10 +210,10 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		dp_rwr_polarplot_power_vs_doa.h \
 		dp_spline_interpolation.h \
 		dp_symbol_draw_polar_plot.h \
-		mainwindow.h \
-		emittermodel.h \
-		flightcontroller.h DP_EmitterRelParam.cpp \
+		mainwindow.h DP_EmitterRelParam.cpp \
+		dp_aspj_emitter_component.cpp \
 		dp_aspj_flightPlaybackControl.cpp \
+		dp_aspj_flight_component.cpp \
 		dp_aspj_loadsettings.cpp \
 		dp_aspj_map.cpp \
 		dp_rwr_flight_display.cpp \
@@ -221,8 +223,6 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		dp_symbol_draw_polar_plot.cpp \
 		main.cpp \
 		mainwindow.cpp \
-		emittermodel.cpp \
-		flightcontroller.cpp \
 		DP_LocationFixing_Pro_posix.cpp
 QMAKE_TARGET  = DP-ASPJ-METS_DryRunSimulation
 DESTDIR       = 
@@ -452,8 +452,8 @@ distdir: FORCE
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents resources.qrc $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents DP_EmitterRelParam.h DP_LocationFixing_Pro.h DP_Types.h dp_aspj_comm.h dp_aspj_flightPlaybackControl.h dp_aspj_loadsettings.h dp_aspj_macros.h dp_aspj_map.h dp_aspj_structures.h dp_rwr_flight_display.h dp_rwr_polarplot_power_vs_doa.h dp_spline_interpolation.h dp_symbol_draw_polar_plot.h mainwindow.h emittermodel.h flightcontroller.h $(DISTDIR)/
-	$(COPY_FILE) --parents DP_EmitterRelParam.cpp dp_aspj_flightPlaybackControl.cpp dp_aspj_loadsettings.cpp dp_aspj_map.cpp dp_rwr_flight_display.cpp dp_rwr_flight_display_draw_functions.cpp dp_rwr_polarplot_power_vs_doa.cpp dp_spline_interpolation.cpp dp_symbol_draw_polar_plot.cpp main.cpp mainwindow.cpp emittermodel.cpp flightcontroller.cpp DP_LocationFixing_Pro_posix.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents DP_EmitterRelParam.h DP_LocationFixing_Pro.h DP_Types.h dp_aspj_comm.h dp_aspj_emitter_component.h dp_aspj_flightPlaybackControl.h dp_aspj_flight_component.h dp_aspj_loadsettings.h dp_aspj_macros.h dp_aspj_map.h dp_aspj_structures.h dp_rwr_flight_display.h dp_rwr_polarplot_power_vs_doa.h dp_spline_interpolation.h dp_symbol_draw_polar_plot.h mainwindow.h $(DISTDIR)/
+	$(COPY_FILE) --parents DP_EmitterRelParam.cpp dp_aspj_emitter_component.cpp dp_aspj_flightPlaybackControl.cpp dp_aspj_flight_component.cpp dp_aspj_loadsettings.cpp dp_aspj_map.cpp dp_rwr_flight_display.cpp dp_rwr_flight_display_draw_functions.cpp dp_rwr_polarplot_power_vs_doa.cpp dp_spline_interpolation.cpp dp_symbol_draw_polar_plot.cpp main.cpp mainwindow.cpp DP_LocationFixing_Pro_posix.cpp $(DISTDIR)/
 	$(COPY_FILE) --parents cloadsettings.ui dp_aspj_map.ui dp_rwr_flight_display.ui dp_rwr_polarplot_power_vs_doa.ui mainwindow.ui $(DISTDIR)/
 
 
@@ -500,9 +500,87 @@ compiler_moc_predefs_clean:
 moc_predefs.h: /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 	g++ -pipe -g -std=gnu++11 -Wall -Wextra -dM -E -o moc_predefs.h /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 
-compiler_moc_header_make_all: moc_dp_aspj_flightPlaybackControl.cpp moc_dp_aspj_loadsettings.cpp moc_dp_aspj_map.cpp moc_dp_rwr_flight_display.cpp moc_dp_rwr_polarplot_power_vs_doa.cpp moc_mainwindow.cpp moc_emittermodel.cpp moc_flightcontroller.cpp
+compiler_moc_header_make_all: moc_dp_aspj_emitter_component.cpp moc_dp_aspj_flightPlaybackControl.cpp moc_dp_aspj_flight_component.cpp moc_dp_aspj_loadsettings.cpp moc_dp_aspj_map.cpp moc_dp_rwr_flight_display.cpp moc_dp_rwr_polarplot_power_vs_doa.cpp moc_mainwindow.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_dp_aspj_flightPlaybackControl.cpp moc_dp_aspj_loadsettings.cpp moc_dp_aspj_map.cpp moc_dp_rwr_flight_display.cpp moc_dp_rwr_polarplot_power_vs_doa.cpp moc_mainwindow.cpp moc_emittermodel.cpp moc_flightcontroller.cpp
+	-$(DEL_FILE) moc_dp_aspj_emitter_component.cpp moc_dp_aspj_flightPlaybackControl.cpp moc_dp_aspj_flight_component.cpp moc_dp_aspj_loadsettings.cpp moc_dp_aspj_map.cpp moc_dp_rwr_flight_display.cpp moc_dp_rwr_polarplot_power_vs_doa.cpp moc_mainwindow.cpp
+moc_dp_aspj_emitter_component.cpp: dp_aspj_emitter_component.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig-bootstrapped.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcore-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemdetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocessordetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcompilerdetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypeinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsysinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlogging.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qflags.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobalstatic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmutex.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnumeric.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversiontagging.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasicatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_bootstrap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qgenericatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_cxx11.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_msvc.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrefcount.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnamespace.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydata.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qalgorithms.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiterator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhashfunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstring.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qchar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringliteral.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringalgorithms.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringbuilder.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpair.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvector.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainertools_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpoint.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraylist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregexp.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringmatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetatype.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvarlengtharray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainerfwd.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdebug.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextstream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiodevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreevent.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedpointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlocale.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qshareddata.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qset.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontiguouscache.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qgeocoordinate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMetaType \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QString \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/LFLIB -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtLocation -I/usr/include/x86_64-linux-gnu/qt5/QtPositioningQuick -I/usr/include/x86_64-linux-gnu/qt5/QtQuick -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtQmlModels -I/usr/include/x86_64-linux-gnu/qt5/QtQml -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -I/usr/include/x86_64-linux-gnu/qt5/QtPositioning -I/usr/include/x86_64-linux-gnu/qt5/QtCore -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++ -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/i686-w64-mingw32 -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/backward -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include-fixed -IC:/Qt/Qt5.14.2/Tools/mingw730_32/i686-w64-mingw32/include dp_aspj_emitter_component.h -o moc_dp_aspj_emitter_component.cpp
+
 moc_dp_aspj_flightPlaybackControl.cpp: dp_aspj_flightPlaybackControl.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDockWidget \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdockwidget.h \
@@ -611,6 +689,538 @@ moc_dp_aspj_flightPlaybackControl.cpp: dp_aspj_flightPlaybackControl.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/LFLIB -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtLocation -I/usr/include/x86_64-linux-gnu/qt5/QtPositioningQuick -I/usr/include/x86_64-linux-gnu/qt5/QtQuick -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtQmlModels -I/usr/include/x86_64-linux-gnu/qt5/QtQml -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -I/usr/include/x86_64-linux-gnu/qt5/QtPositioning -I/usr/include/x86_64-linux-gnu/qt5/QtCore -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++ -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/i686-w64-mingw32 -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/backward -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include-fixed -IC:/Qt/Qt5.14.2/Tools/mingw730_32/i686-w64-mingw32/include dp_aspj_flightPlaybackControl.h -o moc_dp_aspj_flightPlaybackControl.cpp
+
+moc_dp_aspj_flight_component.cpp: dp_aspj_flight_component.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnamespace.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig-bootstrapped.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcore-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemdetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocessordetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcompilerdetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypeinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsysinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlogging.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qflags.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasicatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_bootstrap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qgenericatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_cxx11.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_msvc.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobalstatic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmutex.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnumeric.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversiontagging.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstring.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qchar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrefcount.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydata.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringliteral.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringalgorithms.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringbuilder.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qalgorithms.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiterator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhashfunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpair.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvector.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainertools_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpoint.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraylist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregexp.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringmatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreevent.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedpointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetatype.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvarlengtharray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainerfwd.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qgeocoordinate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMetaType \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QString \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qshareddata.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariantList \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdebug.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextstream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiodevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlocale.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qset.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontiguouscache.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QJsonObject \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonvalue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborvalue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatetime.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborcommon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregularexpression.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurlquery.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/quuid.h \
+		dp_aspj_comm.h \
+		DP_Types.h \
+		dp_aspj_macros.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRect \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrect.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmargins.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsize.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtgui-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolor.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgb.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgba64.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbrush.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpolygon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qregion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs_win.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatastream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qline.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtransform.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimage.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixelformat.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmap.h \
+		dp_aspj_structures.h \
+		dp_aspj_emitter_component.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
+		dp_aspj_flight_component.h \
+		dp_aspj_map.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgets-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpalette.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfont.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontmetrics.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizepolicy.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcursor.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qkeysequence.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qevent.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfiledevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector2d.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtouchdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qicon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStackedWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qframe.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/QQuickWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qquickwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquickglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqmlglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqml-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetworkglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetwork-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquick-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgrendererinterface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgnode.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsggeometry.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qt_windows.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengles2ext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRectF \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix4x4 \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix4x4.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector3d.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector4d.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qquaternion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericmatrix.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QEvent \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMargins \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurfaceformat.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqml.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlprivate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlparserstatus.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmllist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlpropertyvaluesource.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetaobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmldebug.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qtquickwidgetsglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/QQmlContext \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlcontext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qjsvalue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QVBoxLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayoutitem.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgridlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/QQuickView \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDockWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdockwidget.h \
+		dp_rwr_polarplot_power_vs_doa.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextoption.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgets \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgetsDepends \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCore \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCoreDepends \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracteventdispatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventloop.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractnativeeventfilter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractstate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracttransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qanimationgroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydataops.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydatapointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbitarray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbuffer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraymatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcache.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcalendar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborarray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcbormap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamreader.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfloat16.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamwriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcollator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineoption.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineparser.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreapplication.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconcatenatetablesproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcryptographichash.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdeadlinetimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qelapsedtimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdir.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdiriterator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeasingcurve.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qendian.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventtransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qexception.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfactoryinterface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileselector.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QStringList \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfilesystemwatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfinalstate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfutureinterface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrunnable.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresultstore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturesynchronizer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturewatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhistorystate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qidentityproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qisenum.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qitemselectionmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonarray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsondocument.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibrary.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibraryinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversionnumber.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlinkedlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlockfile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qloggingcategory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmath.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmessageauthenticationcode.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedata.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedatabase.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimetype.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectcleanuphandler.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qoperatingsystemversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qparallelanimationgroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpauseanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpluginloader.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocess.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpropertyanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariantanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qqueue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrandom.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qreadwritelock.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresource.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsavefile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedvaluerollback.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopeguard.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsemaphore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsequentialanimationgroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsettings.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedmemory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignalmapper.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignaltransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsocketnotifier.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsortfilterproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstack.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstandardpaths.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstatemachine.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstorageinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlistmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemsemaphore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporarydir.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporaryfile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextboundaryfinder.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextcodec.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthread.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadpool.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadstorage.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimeline.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimezone.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtranslator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtransposeproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypetraits.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwaitcondition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDeadlineTimer \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwineventnotifier.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qxmlstream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcoreversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGui \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGuiDepends \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qabstracttextdocumentlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextformat.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qglyphrun.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrawfont.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontdatabase.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextcursor.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocument.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessible.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessiblebridge.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbackingstore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbitmap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qclipboard.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolorspace.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolortransform.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdesktopservices.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdrag.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericpluginfactory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qguiapplication.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qinputmethod.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengine.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengineplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimageiohandler.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagereader.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagewriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmovie.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qoffscreensurface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglbuffer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglcontext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QScopedPointer \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QSurfaceFormat \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglversionfunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengldebug.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglextrafunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglfunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglframebufferobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpaintdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpixeltransferoptions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglshaderprogram.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltexture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltextureblitter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix3x3 \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltimerquery.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglvertexarrayobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDeviceWindow \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevicewindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QWindow \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDevice \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QOpenGLContext \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QImage \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagedpaintdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagelayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagesize.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintengine.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainterpath.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpdfwriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpicture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpictureformatplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmapcache.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrasterwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qscreen.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSize \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSizeF \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QTransform \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsessionmanager.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstandarditemmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstatictext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstylehints.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsyntaxhighlighter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentfragment.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentwriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtexttable.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvalidator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemdelegate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleoption.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractspinbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qslider.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractslider.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyle.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qrubberband.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractscrollarea.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaccessiblewidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaction.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qactiongroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qapplication.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdesktopwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qbuttongroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcalendarwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcheckbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolordialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolormap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolumnview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcombobox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommandlinkbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommonstyle.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcompleter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatawidgetmapper.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatetimeedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdial.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialogbuttonbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdirmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfileiconprovider.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdrawutil.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qerrormessage.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfiledialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfilesystemmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfocusframe.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontcombobox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qformlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesturerecognizer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsanchorlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitem.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayoutitem.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicseffect.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsgridlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitemanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslinearlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsproxywidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicswidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsscene.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicssceneevent.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicstransform.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QVector3D \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollarea.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgroupbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qheaderview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qinputdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlineedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemdelegate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemeditorfactory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeyeventtransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeysequenceedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlabel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlcdnumber.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdiarea.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdisubwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenu.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenubar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmessagebox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmouseeventtransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qopenglwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qplaintextedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qproxystyle.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QCommonStyle \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qradiobutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscroller.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QPointF \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QScrollerProperties \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollerproperties.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariant \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qshortcut.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizegrip.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qspinbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplashscreen.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplitter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstatusbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleditemdelegate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylefactory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylepainter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsystemtrayicon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtableview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtablewidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextbrowser.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtooltip.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreeview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidgetitemiterator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundogroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundostack.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundoview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwhatsthis.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidgetaction.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwizard.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMessageBox \
+		dp_symbol_draw_polar_plot.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintEvent \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QColor \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPainter \
+		dp_rwr_flight_display.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMenu \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDebug \
+		dp_aspj_loadsettings.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDialog \
+		DP_LocationFixing_Pro.h \
+		DP_EmitterRelParam.h \
+		dp_aspj_flightPlaybackControl.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/LFLIB -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtLocation -I/usr/include/x86_64-linux-gnu/qt5/QtPositioningQuick -I/usr/include/x86_64-linux-gnu/qt5/QtQuick -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtQmlModels -I/usr/include/x86_64-linux-gnu/qt5/QtQml -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -I/usr/include/x86_64-linux-gnu/qt5/QtPositioning -I/usr/include/x86_64-linux-gnu/qt5/QtCore -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++ -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/i686-w64-mingw32 -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/backward -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include-fixed -IC:/Qt/Qt5.14.2/Tools/mingw730_32/i686-w64-mingw32/include dp_aspj_flight_component.h -o moc_dp_aspj_flight_component.cpp
 
 moc_dp_aspj_loadsettings.cpp: dp_aspj_loadsettings.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDialog \
@@ -732,10 +1342,10 @@ moc_dp_aspj_loadsettings.cpp: dp_aspj_loadsettings.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
@@ -1318,11 +1928,11 @@ moc_dp_aspj_map.cpp: dp_aspj_map.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
@@ -1799,7 +2409,7 @@ moc_dp_rwr_flight_display.cpp: dp_rwr_flight_display.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRect \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
@@ -1809,7 +2419,7 @@ moc_dp_rwr_flight_display.cpp: dp_rwr_flight_display.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariantList \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QJsonObject \
@@ -2684,13 +3294,13 @@ moc_dp_rwr_polarplot_power_vs_doa.cpp: dp_rwr_polarplot_power_vs_doa.h \
 		dp_aspj_macros.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qgeocoordinate.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QString \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariantList \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QJsonObject \
 		dp_aspj_map.h \
@@ -2905,10 +3515,10 @@ moc_mainwindow.cpp: mainwindow.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
@@ -3272,616 +3882,6 @@ moc_mainwindow.cpp: mainwindow.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/LFLIB -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtLocation -I/usr/include/x86_64-linux-gnu/qt5/QtPositioningQuick -I/usr/include/x86_64-linux-gnu/qt5/QtQuick -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtQmlModels -I/usr/include/x86_64-linux-gnu/qt5/QtQml -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -I/usr/include/x86_64-linux-gnu/qt5/QtPositioning -I/usr/include/x86_64-linux-gnu/qt5/QtCore -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++ -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/i686-w64-mingw32 -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/backward -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include-fixed -IC:/Qt/Qt5.14.2/Tools/mingw730_32/i686-w64-mingw32/include mainwindow.h -o moc_mainwindow.cpp
 
-moc_emittermodel.cpp: emittermodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig-bootstrapped.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcore-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemdetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocessordetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcompilerdetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypeinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsysinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlogging.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qflags.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobalstatic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmutex.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnumeric.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversiontagging.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasicatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_bootstrap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qgenericatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_cxx11.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_msvc.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrefcount.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnamespace.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydata.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qalgorithms.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiterator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhashfunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstring.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qchar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringliteral.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringalgorithms.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringbuilder.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpair.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvector.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainertools_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpoint.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraylist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregexp.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringmatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetatype.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvarlengtharray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainerfwd.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdebug.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextstream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiodevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreevent.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedpointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlocale.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qshareddata.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qset.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontiguouscache.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qgeocoordinate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMetaType \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QString \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		moc_predefs.h \
-		/usr/lib/qt5/bin/moc
-	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/LFLIB -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtLocation -I/usr/include/x86_64-linux-gnu/qt5/QtPositioningQuick -I/usr/include/x86_64-linux-gnu/qt5/QtQuick -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtQmlModels -I/usr/include/x86_64-linux-gnu/qt5/QtQml -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -I/usr/include/x86_64-linux-gnu/qt5/QtPositioning -I/usr/include/x86_64-linux-gnu/qt5/QtCore -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++ -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/i686-w64-mingw32 -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/backward -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include-fixed -IC:/Qt/Qt5.14.2/Tools/mingw730_32/i686-w64-mingw32/include emittermodel.h -o moc_emittermodel.cpp
-
-moc_flightcontroller.cpp: flightcontroller.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnamespace.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig-bootstrapped.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcore-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemdetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocessordetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcompilerdetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypeinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsysinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlogging.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qflags.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasicatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_bootstrap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qgenericatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_cxx11.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_msvc.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobalstatic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmutex.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnumeric.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversiontagging.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstring.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qchar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrefcount.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydata.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringliteral.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringalgorithms.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringbuilder.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qalgorithms.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiterator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhashfunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpair.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvector.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainertools_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpoint.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraylist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregexp.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringmatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreevent.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedpointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetatype.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvarlengtharray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainerfwd.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qgeocoordinate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMetaType \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QString \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qshareddata.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariantList \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdebug.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextstream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiodevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlocale.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qset.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontiguouscache.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QJsonObject \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonvalue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborvalue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatetime.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborcommon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregularexpression.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurlquery.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/quuid.h \
-		dp_aspj_comm.h \
-		DP_Types.h \
-		dp_aspj_macros.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRect \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrect.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmargins.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsize.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtgui-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolor.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgb.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgba64.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbrush.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpolygon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qregion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs_win.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatastream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qline.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtransform.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimage.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixelformat.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmap.h \
-		dp_aspj_structures.h \
-		emittermodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
-		dp_aspj_map.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgets-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpalette.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfont.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontmetrics.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizepolicy.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcursor.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qkeysequence.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qevent.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfiledevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector2d.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtouchdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qicon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStackedWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qframe.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/QQuickWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qquickwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquickglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqmlglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqml-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetworkglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetwork-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquick-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgrendererinterface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgnode.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsggeometry.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qt_windows.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengles2ext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRectF \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix4x4 \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix4x4.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector3d.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector4d.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qquaternion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericmatrix.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QEvent \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMargins \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurfaceformat.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqml.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlprivate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlparserstatus.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmllist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlpropertyvaluesource.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetaobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmldebug.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qtquickwidgetsglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/QQmlContext \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlcontext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qjsvalue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QVBoxLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayoutitem.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgridlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/QQuickView \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDockWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdockwidget.h \
-		dp_rwr_polarplot_power_vs_doa.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextoption.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgets \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgetsDepends \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCore \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCoreDepends \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracteventdispatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventloop.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractnativeeventfilter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractstate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracttransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qanimationgroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydataops.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydatapointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbitarray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbuffer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraymatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcache.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcalendar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborarray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcbormap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamreader.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfloat16.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamwriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcollator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineoption.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineparser.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreapplication.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconcatenatetablesproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcryptographichash.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdeadlinetimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qelapsedtimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdir.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdiriterator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeasingcurve.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qendian.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventtransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qexception.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfactoryinterface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileselector.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QStringList \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfilesystemwatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfinalstate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfutureinterface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrunnable.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresultstore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturesynchronizer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturewatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhistorystate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qidentityproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qisenum.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qitemselectionmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonarray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsondocument.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibrary.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibraryinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversionnumber.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlinkedlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlockfile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qloggingcategory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmath.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmessageauthenticationcode.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedata.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedatabase.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimetype.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectcleanuphandler.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qoperatingsystemversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qparallelanimationgroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpauseanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpluginloader.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocess.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpropertyanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariantanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qqueue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrandom.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qreadwritelock.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresource.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsavefile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedvaluerollback.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopeguard.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsemaphore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsequentialanimationgroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsettings.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedmemory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignalmapper.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignaltransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsocketnotifier.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsortfilterproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstack.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstandardpaths.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstatemachine.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstorageinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlistmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemsemaphore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporarydir.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporaryfile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextboundaryfinder.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextcodec.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthread.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadpool.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadstorage.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimeline.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimezone.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtranslator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtransposeproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypetraits.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwaitcondition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDeadlineTimer \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwineventnotifier.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qxmlstream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcoreversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGui \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGuiDepends \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qabstracttextdocumentlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextformat.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qglyphrun.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrawfont.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontdatabase.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextcursor.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocument.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessible.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessiblebridge.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbackingstore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbitmap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qclipboard.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolorspace.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolortransform.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdesktopservices.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdrag.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericpluginfactory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qguiapplication.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qinputmethod.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengine.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengineplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimageiohandler.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagereader.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagewriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmovie.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qoffscreensurface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglbuffer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglcontext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QScopedPointer \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QSurfaceFormat \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglversionfunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengldebug.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglextrafunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglfunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglframebufferobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpaintdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpixeltransferoptions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglshaderprogram.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltexture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltextureblitter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix3x3 \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltimerquery.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglvertexarrayobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDeviceWindow \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevicewindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QWindow \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDevice \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QOpenGLContext \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QImage \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagedpaintdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagelayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagesize.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintengine.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainterpath.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpdfwriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpicture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpictureformatplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmapcache.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrasterwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qscreen.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSize \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSizeF \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QTransform \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsessionmanager.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstandarditemmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstatictext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstylehints.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsyntaxhighlighter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentfragment.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentwriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtexttable.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvalidator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemdelegate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleoption.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractspinbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qslider.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractslider.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyle.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qrubberband.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractscrollarea.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaccessiblewidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaction.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qactiongroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qapplication.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdesktopwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qbuttongroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcalendarwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcheckbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolordialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolormap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolumnview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcombobox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommandlinkbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommonstyle.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcompleter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatawidgetmapper.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatetimeedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdial.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialogbuttonbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdirmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfileiconprovider.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdrawutil.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qerrormessage.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfiledialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfilesystemmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfocusframe.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontcombobox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qformlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesturerecognizer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsanchorlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitem.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayoutitem.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicseffect.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsgridlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitemanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslinearlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsproxywidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicswidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsscene.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicssceneevent.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicstransform.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QVector3D \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollarea.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgroupbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qheaderview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qinputdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlineedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemdelegate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemeditorfactory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeyeventtransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeysequenceedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlabel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlcdnumber.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdiarea.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdisubwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenu.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenubar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmessagebox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmouseeventtransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qopenglwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qplaintextedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qproxystyle.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QCommonStyle \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qradiobutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscroller.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QPointF \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QScrollerProperties \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollerproperties.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariant \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qshortcut.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizegrip.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qspinbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplashscreen.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplitter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstatusbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleditemdelegate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylefactory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylepainter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsystemtrayicon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtableview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtablewidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextbrowser.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtooltip.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreeview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidgetitemiterator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundogroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundostack.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundoview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwhatsthis.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidgetaction.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwizard.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMessageBox \
-		dp_symbol_draw_polar_plot.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintEvent \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QColor \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPainter \
-		dp_rwr_flight_display.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMenu \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDebug \
-		dp_aspj_loadsettings.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDialog \
-		DP_LocationFixing_Pro.h \
-		DP_EmitterRelParam.h \
-		dp_aspj_flightPlaybackControl.h \
-		moc_predefs.h \
-		/usr/lib/qt5/bin/moc
-	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation -I/home/ajithkumar/Downloads/Sriram_2568/DP-ASPJ-METS_DryRunSimulation/LFLIB -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtLocation -I/usr/include/x86_64-linux-gnu/qt5/QtPositioningQuick -I/usr/include/x86_64-linux-gnu/qt5/QtQuick -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtQmlModels -I/usr/include/x86_64-linux-gnu/qt5/QtQml -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -I/usr/include/x86_64-linux-gnu/qt5/QtPositioning -I/usr/include/x86_64-linux-gnu/qt5/QtCore -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++ -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/i686-w64-mingw32 -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include/c++/backward -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include -IC:/Qt/Qt5.14.2/Tools/mingw730_32/lib/gcc/i686-w64-mingw32/7.3.0/include-fixed -IC:/Qt/Qt5.14.2/Tools/mingw730_32/i686-w64-mingw32/include flightcontroller.h -o moc_flightcontroller.cpp
-
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
 compiler_moc_source_make_all:
@@ -4083,11 +4083,11 @@ ui_mainwindow.h: mainwindow.ui \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
@@ -4912,13 +4912,13 @@ ui_mainwindow.h: mainwindow.ui \
 		dp_aspj_macros.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qgeocoordinate.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QString \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariantList \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QJsonObject \
 		dp_aspj_map.h \
@@ -5086,7 +5086,7 @@ ui_mainwindow.h: mainwindow.ui \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRect \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
@@ -5096,7 +5096,7 @@ ui_mainwindow.h: mainwindow.ui \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariantList \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QJsonObject \
@@ -5588,7 +5588,7 @@ DP_EmitterRelParam.o: DP_EmitterRelParam.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
@@ -5605,7 +5605,7 @@ DP_EmitterRelParam.o: DP_EmitterRelParam.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
@@ -6032,6 +6032,536 @@ DP_EmitterRelParam.o: DP_EmitterRelParam.cpp dp_aspj_comm.h \
 		dp_aspj_flightPlaybackControl.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o DP_EmitterRelParam.o DP_EmitterRelParam.cpp
 
+dp_aspj_emitter_component.o: dp_aspj_emitter_component.cpp dp_aspj_comm.h \
+		DP_Types.h \
+		dp_aspj_macros.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRect \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrect.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmargins.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnamespace.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig-bootstrapped.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcore-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemdetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocessordetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcompilerdetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypeinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsysinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlogging.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qflags.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasicatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_bootstrap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qgenericatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_cxx11.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_msvc.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobalstatic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmutex.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnumeric.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversiontagging.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsize.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpoint.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtgui-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolor.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgb.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qalgorithms.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiterator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrefcount.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydata.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhashfunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstring.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qchar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringliteral.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringalgorithms.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringbuilder.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpair.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvector.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainertools_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraylist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregexp.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringmatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgba64.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbrush.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedpointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpolygon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qregion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs_win.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatastream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiodevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreevent.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetatype.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvarlengtharray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainerfwd.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qline.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtransform.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimage.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixelformat.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qshareddata.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
+		dp_aspj_structures.h \
+		dp_aspj_emitter_component.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdebug.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextstream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlocale.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qset.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontiguouscache.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qgeocoordinate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMetaType \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QString \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
+		dp_aspj_flight_component.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariantList \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QJsonObject \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonvalue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborvalue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatetime.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborcommon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregularexpression.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurlquery.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/quuid.h \
+		dp_aspj_map.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgets-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpalette.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfont.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontmetrics.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizepolicy.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcursor.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qkeysequence.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qevent.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfiledevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector2d.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtouchdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qicon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStackedWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qframe.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/QQuickWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qquickwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquickglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqmlglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqml-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetworkglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetwork-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquick-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgrendererinterface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgnode.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsggeometry.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qt_windows.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengles2ext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRectF \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix4x4 \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix4x4.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector3d.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector4d.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qquaternion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericmatrix.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QEvent \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMargins \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurfaceformat.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqml.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlprivate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlparserstatus.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmllist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlpropertyvaluesource.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetaobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmldebug.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qtquickwidgetsglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/QQmlContext \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlcontext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qjsvalue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QVBoxLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayoutitem.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgridlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/QQuickView \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDockWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdockwidget.h \
+		dp_rwr_polarplot_power_vs_doa.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextoption.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgets \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgetsDepends \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCore \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCoreDepends \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracteventdispatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventloop.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractnativeeventfilter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractstate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracttransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qanimationgroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydataops.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydatapointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbitarray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbuffer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraymatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcache.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcalendar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborarray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcbormap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamreader.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfloat16.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamwriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcollator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineoption.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineparser.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreapplication.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconcatenatetablesproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcryptographichash.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdeadlinetimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qelapsedtimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdir.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdiriterator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeasingcurve.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qendian.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventtransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qexception.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfactoryinterface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileselector.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QStringList \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfilesystemwatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfinalstate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfutureinterface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrunnable.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresultstore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturesynchronizer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturewatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhistorystate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qidentityproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qisenum.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qitemselectionmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonarray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsondocument.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibrary.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibraryinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversionnumber.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlinkedlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlockfile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qloggingcategory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmath.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmessageauthenticationcode.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedata.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedatabase.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimetype.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectcleanuphandler.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qoperatingsystemversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qparallelanimationgroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpauseanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpluginloader.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocess.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpropertyanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariantanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qqueue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrandom.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qreadwritelock.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresource.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsavefile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedvaluerollback.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopeguard.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsemaphore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsequentialanimationgroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsettings.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedmemory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignalmapper.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignaltransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsocketnotifier.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsortfilterproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstack.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstandardpaths.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstatemachine.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstorageinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlistmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemsemaphore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporarydir.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporaryfile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextboundaryfinder.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextcodec.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthread.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadpool.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadstorage.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimeline.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimezone.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtranslator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtransposeproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypetraits.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwaitcondition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDeadlineTimer \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwineventnotifier.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qxmlstream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcoreversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGui \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGuiDepends \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qabstracttextdocumentlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextformat.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qglyphrun.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrawfont.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontdatabase.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextcursor.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocument.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessible.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessiblebridge.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbackingstore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbitmap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qclipboard.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolorspace.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolortransform.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdesktopservices.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdrag.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericpluginfactory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qguiapplication.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qinputmethod.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengine.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengineplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimageiohandler.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagereader.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagewriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmovie.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qoffscreensurface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglbuffer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglcontext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QScopedPointer \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QSurfaceFormat \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglversionfunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengldebug.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglextrafunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglfunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglframebufferobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpaintdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpixeltransferoptions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglshaderprogram.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltexture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltextureblitter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix3x3 \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltimerquery.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglvertexarrayobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDeviceWindow \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevicewindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QWindow \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDevice \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QOpenGLContext \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QImage \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagedpaintdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagelayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagesize.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintengine.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainterpath.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpdfwriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpicture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpictureformatplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmapcache.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrasterwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qscreen.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSize \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSizeF \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QTransform \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsessionmanager.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstandarditemmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstatictext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstylehints.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsyntaxhighlighter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentfragment.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentwriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtexttable.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvalidator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemdelegate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleoption.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractspinbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qslider.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractslider.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyle.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qrubberband.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractscrollarea.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaccessiblewidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaction.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qactiongroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qapplication.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdesktopwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qbuttongroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcalendarwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcheckbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolordialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolormap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolumnview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcombobox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommandlinkbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommonstyle.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcompleter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatawidgetmapper.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatetimeedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdial.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialogbuttonbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdirmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfileiconprovider.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdrawutil.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qerrormessage.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfiledialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfilesystemmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfocusframe.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontcombobox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qformlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesturerecognizer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsanchorlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitem.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayoutitem.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicseffect.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsgridlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitemanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslinearlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsproxywidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicswidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsscene.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicssceneevent.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicstransform.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QVector3D \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollarea.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgroupbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qheaderview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qinputdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlineedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemdelegate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemeditorfactory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeyeventtransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeysequenceedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlabel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlcdnumber.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdiarea.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdisubwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenu.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenubar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmessagebox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmouseeventtransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qopenglwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qplaintextedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qproxystyle.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QCommonStyle \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qradiobutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscroller.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QPointF \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QScrollerProperties \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollerproperties.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariant \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qshortcut.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizegrip.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qspinbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplashscreen.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplitter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstatusbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleditemdelegate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylefactory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylepainter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsystemtrayicon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtableview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtablewidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextbrowser.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtooltip.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreeview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidgetitemiterator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundogroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundostack.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundoview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwhatsthis.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidgetaction.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwizard.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMessageBox \
+		dp_symbol_draw_polar_plot.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintEvent \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QColor \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPainter \
+		dp_rwr_flight_display.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMenu \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDebug \
+		dp_aspj_loadsettings.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDialog \
+		DP_LocationFixing_Pro.h \
+		DP_EmitterRelParam.h \
+		dp_aspj_flightPlaybackControl.h \
+		dp_spline_interpolation.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_aspj_emitter_component.o dp_aspj_emitter_component.cpp
+
 dp_aspj_flightPlaybackControl.o: dp_aspj_flightPlaybackControl.cpp dp_aspj_comm.h \
 		DP_Types.h \
 		dp_aspj_macros.h \
@@ -6117,7 +6647,7 @@ dp_aspj_flightPlaybackControl.o: dp_aspj_flightPlaybackControl.cpp dp_aspj_comm.
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
@@ -6134,7 +6664,7 @@ dp_aspj_flightPlaybackControl.o: dp_aspj_flightPlaybackControl.cpp dp_aspj_comm.
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
@@ -6563,8 +7093,541 @@ dp_aspj_flightPlaybackControl.o: dp_aspj_flightPlaybackControl.cpp dp_aspj_comm.
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSlider \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLabel \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStyle
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStyle \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QPropertyAnimation \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QIcon \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPixmap
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_aspj_flightPlaybackControl.o dp_aspj_flightPlaybackControl.cpp
+
+dp_aspj_flight_component.o: dp_aspj_flight_component.cpp dp_aspj_comm.h \
+		DP_Types.h \
+		dp_aspj_macros.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRect \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrect.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmargins.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnamespace.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig-bootstrapped.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcore-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemdetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocessordetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcompilerdetection.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypeinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsysinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlogging.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qflags.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasicatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_bootstrap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qgenericatomic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_cxx11.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_msvc.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobalstatic.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmutex.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnumeric.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversiontagging.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsize.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpoint.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtgui-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolor.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgb.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qalgorithms.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiterator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrefcount.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydata.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhashfunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstring.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qchar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringliteral.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringalgorithms.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringbuilder.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpair.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvector.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainertools_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraylist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregexp.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringmatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgba64.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbrush.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedpointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpolygon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qregion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs_win.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatastream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiodevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreevent.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetatype.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvarlengtharray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainerfwd.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject_impl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qline.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtransform.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimage.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixelformat.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qshareddata.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
+		dp_aspj_structures.h \
+		dp_aspj_emitter_component.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdebug.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextstream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlocale.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qset.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontiguouscache.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qgeocoordinate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMetaType \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QString \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
+		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
+		dp_aspj_flight_component.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariantList \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QJsonObject \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonvalue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborvalue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatetime.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborcommon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregularexpression.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurlquery.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/quuid.h \
+		dp_aspj_map.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgets-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpalette.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfont.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontmetrics.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizepolicy.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcursor.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qkeysequence.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qevent.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfiledevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector2d.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtouchdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qicon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStackedWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qframe.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/QQuickWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qquickwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquickglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqmlglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqml-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetworkglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetwork-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquick-config.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgrendererinterface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgnode.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsggeometry.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qt_windows.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengles2ext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRectF \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix4x4 \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix4x4.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector3d.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector4d.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qquaternion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericmatrix.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QEvent \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMargins \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurfaceformat.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqml.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlprivate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlparserstatus.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmllist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlpropertyvaluesource.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetaobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmldebug.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qtquickwidgetsglobal.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/QQmlContext \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlcontext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQml/qjsvalue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QVBoxLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayoutitem.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgridlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/QQuickView \
+		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDockWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdockwidget.h \
+		dp_rwr_polarplot_power_vs_doa.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextoption.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgets \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgetsDepends \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCore \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCoreDepends \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracteventdispatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventloop.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractnativeeventfilter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractstate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracttransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qanimationgroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydataops.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydatapointer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbitarray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbuffer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraymatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcache.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcalendar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborarray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcbormap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamreader.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfloat16.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamwriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcollator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineoption.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineparser.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreapplication.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconcatenatetablesproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcryptographichash.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdeadlinetimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qelapsedtimer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdir.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdiriterator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeasingcurve.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qendian.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventtransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qexception.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfactoryinterface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileselector.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QStringList \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfilesystemwatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfinalstate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfutureinterface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrunnable.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresultstore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturesynchronizer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturewatcher.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhistorystate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qidentityproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qisenum.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qitemselectionmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonarray.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsondocument.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibrary.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibraryinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversionnumber.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlinkedlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlockfile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qloggingcategory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmath.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmessageauthenticationcode.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedata.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedatabase.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimetype.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectcleanuphandler.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qoperatingsystemversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qparallelanimationgroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpauseanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpluginloader.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocess.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpropertyanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariantanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qqueue.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrandom.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qreadwritelock.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresource.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsavefile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedvaluerollback.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopeguard.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsemaphore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsequentialanimationgroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsettings.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedmemory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignalmapper.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignaltransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsocketnotifier.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsortfilterproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstack.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstandardpaths.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstatemachine.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstorageinfo.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlistmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemsemaphore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporarydir.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporaryfile.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextboundaryfinder.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextcodec.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthread.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadpool.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadstorage.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimeline.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimezone.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtranslator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtransposeproxymodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypetraits.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwaitcondition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDeadlineTimer \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwineventnotifier.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qxmlstream.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcoreversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGui \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGuiDepends \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qabstracttextdocumentlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextformat.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qglyphrun.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrawfont.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontdatabase.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextcursor.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocument.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessible.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessiblebridge.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbackingstore.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbitmap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qclipboard.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolorspace.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolortransform.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdesktopservices.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdrag.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericpluginfactory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qguiapplication.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qinputmethod.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengine.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengineplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimageiohandler.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagereader.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagewriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmovie.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qoffscreensurface.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglbuffer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglcontext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QScopedPointer \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QSurfaceFormat \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglversionfunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengldebug.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglextrafunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglfunctions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglframebufferobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpaintdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpixeltransferoptions.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglshaderprogram.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltexture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltextureblitter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix3x3 \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltimerquery.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglvertexarrayobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDeviceWindow \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevicewindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QWindow \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDevice \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QOpenGLContext \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QImage \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagedpaintdevice.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagelayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagesize.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintengine.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainterpath.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpdfwriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpicture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpictureformatplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmapcache.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrasterwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qscreen.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSize \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSizeF \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QTransform \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsessionmanager.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstandarditemmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstatictext.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstylehints.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsyntaxhighlighter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextobject.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentfragment.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentwriter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlist.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtexttable.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvalidator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemdelegate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleoption.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractspinbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qslider.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractslider.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyle.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qrubberband.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractscrollarea.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaccessiblewidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaction.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qactiongroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qapplication.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdesktopwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qbuttongroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcalendarwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcheckbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolordialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolormap.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolumnview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcombobox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommandlinkbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommonstyle.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcompleter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatawidgetmapper.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatetimeedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdial.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialogbuttonbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdirmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfileiconprovider.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdrawutil.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qerrormessage.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfiledialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfilesystemmodel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfocusframe.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontcombobox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qformlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesture.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesturerecognizer.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsanchorlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitem.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayoutitem.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicseffect.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsgridlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitemanimation.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslinearlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsproxywidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicswidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsscene.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicssceneevent.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicstransform.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QVector3D \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollarea.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgroupbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qheaderview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qinputdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlineedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemdelegate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemeditorfactory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeyeventtransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeysequenceedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlabel.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlcdnumber.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdiarea.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdisubwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenu.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenubar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmessagebox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmouseeventtransition.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qopenglwidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qplaintextedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextedit.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressdialog.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qproxystyle.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QCommonStyle \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qradiobutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscroller.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QPointF \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QScrollerProperties \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollerproperties.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariant \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qshortcut.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizegrip.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qspinbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplashscreen.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplitter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedlayout.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstatusbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleditemdelegate.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylefactory.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylepainter.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleplugin.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsystemtrayicon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtableview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtablewidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextbrowser.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbar.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbox.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbutton.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtooltip.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreeview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidget.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidgetitemiterator.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundogroup.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundostack.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundoview.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwhatsthis.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidgetaction.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwizard.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsversion.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMessageBox \
+		dp_symbol_draw_polar_plot.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintEvent \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QColor \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPainter \
+		dp_rwr_flight_display.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMenu \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDebug \
+		dp_aspj_loadsettings.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDialog \
+		DP_LocationFixing_Pro.h \
+		DP_EmitterRelParam.h \
+		dp_aspj_flightPlaybackControl.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtMath
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_aspj_flight_component.o dp_aspj_flight_component.cpp
 
 dp_aspj_loadsettings.o: dp_aspj_loadsettings.cpp dp_aspj_loadsettings.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDialog \
@@ -6686,10 +7749,10 @@ dp_aspj_loadsettings.o: dp_aspj_loadsettings.cpp dp_aspj_loadsettings.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
@@ -7094,6 +8157,13 @@ dp_aspj_loadsettings.o: dp_aspj_loadsettings.cpp dp_aspj_loadsettings.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
 		ui_cloadsettings.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QHBoxLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QHeaderView \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLabel \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSpacerItem \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTableWidget \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QFileDialog \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSpinBox \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QFile \
@@ -7185,7 +8255,7 @@ dp_aspj_map.o: dp_aspj_map.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
@@ -7202,7 +8272,7 @@ dp_aspj_map.o: dp_aspj_map.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
@@ -7628,6 +8698,11 @@ dp_aspj_map.o: dp_aspj_map.cpp dp_aspj_comm.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
 		ui_dp_aspj_map.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGridLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QHeaderView \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QScrollArea \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTableWidget \
 		/usr/include/x86_64-linux-gnu/qt5/QtQuick/QtQuick \
 		/usr/include/x86_64-linux-gnu/qt5/QtQuick/QtQuickDepends \
 		/usr/include/x86_64-linux-gnu/qt5/QtQml/QtQml \
@@ -7835,7 +8910,7 @@ dp_rwr_flight_display.o: dp_rwr_flight_display.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
@@ -7852,7 +8927,7 @@ dp_rwr_flight_display.o: dp_rwr_flight_display.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
@@ -8277,7 +9352,15 @@ dp_rwr_flight_display.o: dp_rwr_flight_display.cpp dp_aspj_comm.h \
 		DP_LocationFixing_Pro.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
-		ui_dp_rwr_flight_display.h
+		ui_dp_rwr_flight_display.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGridLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGroupBox \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLabel \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLineEdit \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QRadioButton \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSpacerItem
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_rwr_flight_display.o dp_rwr_flight_display.cpp
 
 dp_rwr_flight_display_draw_functions.o: dp_rwr_flight_display_draw_functions.cpp dp_rwr_flight_display.h \
@@ -8403,7 +9486,7 @@ dp_rwr_flight_display_draw_functions.o: dp_rwr_flight_display_draw_functions.cpp
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRect \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
@@ -8413,7 +9496,7 @@ dp_rwr_flight_display_draw_functions.o: dp_rwr_flight_display_draw_functions.cpp
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariantList \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QJsonObject \
@@ -8807,7 +9890,15 @@ dp_rwr_flight_display_draw_functions.o: dp_rwr_flight_display_draw_functions.cpp
 		DP_LocationFixing_Pro.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
-		ui_dp_rwr_flight_display.h
+		ui_dp_rwr_flight_display.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGridLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGroupBox \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLabel \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLineEdit \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QRadioButton \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSpacerItem
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_rwr_flight_display_draw_functions.o dp_rwr_flight_display_draw_functions.cpp
 
 dp_rwr_polarplot_power_vs_doa.o: dp_rwr_polarplot_power_vs_doa.cpp dp_aspj_comm.h \
@@ -8895,7 +9986,7 @@ dp_rwr_polarplot_power_vs_doa.o: dp_rwr_polarplot_power_vs_doa.cpp dp_aspj_comm.
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
@@ -8912,7 +10003,7 @@ dp_rwr_polarplot_power_vs_doa.o: dp_rwr_polarplot_power_vs_doa.cpp dp_aspj_comm.
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
@@ -9337,7 +10428,14 @@ dp_rwr_polarplot_power_vs_doa.o: dp_rwr_polarplot_power_vs_doa.cpp dp_aspj_comm.
 		DP_LocationFixing_Pro.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
-		ui_dp_rwr_polarplot_power_vs_doa.h
+		ui_dp_rwr_polarplot_power_vs_doa.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGridLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGroupBox \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLabel \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLineEdit \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QRadioButton
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_rwr_polarplot_power_vs_doa.o dp_rwr_polarplot_power_vs_doa.cpp
 
 dp_spline_interpolation.o: dp_spline_interpolation.cpp dp_spline_interpolation.h \
@@ -9426,7 +10524,7 @@ dp_spline_interpolation.o: dp_spline_interpolation.cpp dp_spline_interpolation.h
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
@@ -9443,7 +10541,7 @@ dp_spline_interpolation.o: dp_spline_interpolation.cpp dp_spline_interpolation.h
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
@@ -9955,7 +11053,7 @@ dp_symbol_draw_polar_plot.o: dp_symbol_draw_polar_plot.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
@@ -9972,7 +11070,7 @@ dp_symbol_draw_polar_plot.o: dp_symbol_draw_polar_plot.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
@@ -10510,6 +11608,8 @@ main.o: main.cpp /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qinputmethod.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QIcon \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qicon.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStyleFactory \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylefactory.h \
 		mainwindow.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
@@ -10572,10 +11672,10 @@ main.o: main.cpp /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
@@ -10895,7 +11995,6 @@ main.o: main.cpp /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedlayout.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstatusbar.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleditemdelegate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylefactory.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylepainter.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleplugin.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsystemtrayicon.h \
@@ -11096,10 +12195,10 @@ mainwindow.o: mainwindow.cpp mainwindow.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
@@ -11459,1068 +12558,16 @@ mainwindow.o: mainwindow.cpp mainwindow.h \
 		DP_LocationFixing_Pro.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
-		ui_mainwindow.h
+		ui_mainwindow.h \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QAction \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGridLayout \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QHeaderView \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMenuBar \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTabWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTableWidget \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTextBrowser
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o mainwindow.cpp
-
-emittermodel.o: emittermodel.cpp dp_aspj_comm.h \
-		DP_Types.h \
-		dp_aspj_macros.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRect \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrect.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmargins.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnamespace.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig-bootstrapped.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcore-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemdetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocessordetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcompilerdetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypeinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsysinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlogging.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qflags.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasicatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_bootstrap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qgenericatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_cxx11.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_msvc.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobalstatic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmutex.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnumeric.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversiontagging.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsize.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpoint.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtgui-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolor.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgb.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qalgorithms.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiterator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrefcount.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydata.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhashfunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstring.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qchar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringliteral.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringalgorithms.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringbuilder.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpair.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvector.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainertools_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraylist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregexp.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringmatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgba64.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbrush.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedpointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpolygon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qregion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs_win.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatastream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiodevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreevent.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetatype.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvarlengtharray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainerfwd.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qline.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtransform.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimage.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixelformat.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qshareddata.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
-		dp_aspj_structures.h \
-		emittermodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdebug.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextstream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlocale.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qset.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontiguouscache.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qgeocoordinate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMetaType \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QString \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariantList \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QJsonObject \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonvalue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborvalue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatetime.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborcommon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregularexpression.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurlquery.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/quuid.h \
-		dp_aspj_map.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgets-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpalette.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfont.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontmetrics.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizepolicy.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcursor.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qkeysequence.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qevent.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfiledevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector2d.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtouchdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qicon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStackedWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qframe.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/QQuickWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qquickwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquickglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqmlglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqml-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetworkglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetwork-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquick-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgrendererinterface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgnode.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsggeometry.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qt_windows.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengles2ext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRectF \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix4x4 \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix4x4.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector3d.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector4d.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qquaternion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericmatrix.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QEvent \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMargins \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurfaceformat.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqml.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlprivate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlparserstatus.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmllist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlpropertyvaluesource.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetaobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmldebug.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qtquickwidgetsglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/QQmlContext \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlcontext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qjsvalue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QVBoxLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayoutitem.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgridlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/QQuickView \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDockWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdockwidget.h \
-		dp_rwr_polarplot_power_vs_doa.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextoption.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgets \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgetsDepends \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCore \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCoreDepends \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracteventdispatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventloop.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractnativeeventfilter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractstate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracttransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qanimationgroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydataops.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydatapointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbitarray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbuffer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraymatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcache.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcalendar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborarray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcbormap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamreader.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfloat16.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamwriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcollator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineoption.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineparser.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreapplication.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconcatenatetablesproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcryptographichash.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdeadlinetimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qelapsedtimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdir.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdiriterator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeasingcurve.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qendian.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventtransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qexception.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfactoryinterface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileselector.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QStringList \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfilesystemwatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfinalstate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfutureinterface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrunnable.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresultstore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturesynchronizer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturewatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhistorystate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qidentityproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qisenum.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qitemselectionmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonarray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsondocument.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibrary.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibraryinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversionnumber.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlinkedlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlockfile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qloggingcategory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmath.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmessageauthenticationcode.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedata.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedatabase.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimetype.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectcleanuphandler.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qoperatingsystemversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qparallelanimationgroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpauseanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpluginloader.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocess.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpropertyanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariantanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qqueue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrandom.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qreadwritelock.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresource.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsavefile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedvaluerollback.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopeguard.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsemaphore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsequentialanimationgroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsettings.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedmemory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignalmapper.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignaltransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsocketnotifier.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsortfilterproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstack.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstandardpaths.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstatemachine.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstorageinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlistmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemsemaphore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporarydir.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporaryfile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextboundaryfinder.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextcodec.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthread.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadpool.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadstorage.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimeline.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimezone.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtranslator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtransposeproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypetraits.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwaitcondition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDeadlineTimer \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwineventnotifier.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qxmlstream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcoreversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGui \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGuiDepends \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qabstracttextdocumentlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextformat.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qglyphrun.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrawfont.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontdatabase.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextcursor.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocument.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessible.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessiblebridge.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbackingstore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbitmap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qclipboard.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolorspace.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolortransform.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdesktopservices.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdrag.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericpluginfactory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qguiapplication.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qinputmethod.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengine.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengineplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimageiohandler.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagereader.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagewriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmovie.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qoffscreensurface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglbuffer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglcontext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QScopedPointer \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QSurfaceFormat \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglversionfunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengldebug.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglextrafunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglfunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglframebufferobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpaintdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpixeltransferoptions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglshaderprogram.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltexture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltextureblitter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix3x3 \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltimerquery.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglvertexarrayobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDeviceWindow \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevicewindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QWindow \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDevice \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QOpenGLContext \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QImage \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagedpaintdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagelayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagesize.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintengine.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainterpath.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpdfwriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpicture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpictureformatplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmapcache.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrasterwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qscreen.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSize \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSizeF \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QTransform \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsessionmanager.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstandarditemmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstatictext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstylehints.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsyntaxhighlighter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentfragment.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentwriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtexttable.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvalidator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemdelegate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleoption.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractspinbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qslider.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractslider.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyle.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qrubberband.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractscrollarea.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaccessiblewidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaction.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qactiongroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qapplication.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdesktopwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qbuttongroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcalendarwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcheckbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolordialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolormap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolumnview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcombobox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommandlinkbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommonstyle.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcompleter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatawidgetmapper.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatetimeedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdial.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialogbuttonbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdirmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfileiconprovider.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdrawutil.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qerrormessage.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfiledialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfilesystemmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfocusframe.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontcombobox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qformlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesturerecognizer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsanchorlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitem.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayoutitem.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicseffect.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsgridlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitemanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslinearlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsproxywidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicswidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsscene.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicssceneevent.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicstransform.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QVector3D \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollarea.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgroupbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qheaderview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qinputdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlineedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemdelegate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemeditorfactory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeyeventtransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeysequenceedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlabel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlcdnumber.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdiarea.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdisubwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenu.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenubar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmessagebox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmouseeventtransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qopenglwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qplaintextedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qproxystyle.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QCommonStyle \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qradiobutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscroller.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QPointF \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QScrollerProperties \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollerproperties.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariant \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qshortcut.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizegrip.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qspinbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplashscreen.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplitter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstatusbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleditemdelegate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylefactory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylepainter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsystemtrayicon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtableview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtablewidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextbrowser.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtooltip.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreeview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidgetitemiterator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundogroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundostack.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundoview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwhatsthis.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidgetaction.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwizard.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMessageBox \
-		dp_symbol_draw_polar_plot.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintEvent \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QColor \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPainter \
-		dp_rwr_flight_display.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMenu \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDebug \
-		dp_aspj_loadsettings.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDialog \
-		DP_LocationFixing_Pro.h \
-		DP_EmitterRelParam.h \
-		dp_aspj_flightPlaybackControl.h \
-		dp_spline_interpolation.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o emittermodel.o emittermodel.cpp
-
-flightcontroller.o: flightcontroller.cpp dp_aspj_comm.h \
-		DP_Types.h \
-		dp_aspj_macros.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRect \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrect.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmargins.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnamespace.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig-bootstrapped.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconfig.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcore-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemdetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocessordetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcompilerdetection.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypeinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsysinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlogging.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qflags.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasicatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_bootstrap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qgenericatomic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_cxx11.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qatomic_msvc.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qglobalstatic.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmutex.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qnumeric.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversiontagging.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsize.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpoint.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPen \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpen.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtgui-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolor.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgb.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qalgorithms.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiterator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrefcount.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydata.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhashfunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstring.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qchar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringliteral.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringalgorithms.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringbuilder.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpair.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvector.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainertools_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraylist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregexp.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringmatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrgba64.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbrush.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedpointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpolygon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qregion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindowdefs_win.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatastream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qiodevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreevent.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetatype.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvarlengtharray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontainerfwd.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobject_impl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qline.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtransform.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimage.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixelformat.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qshareddata.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
-		dp_aspj_structures.h \
-		emittermodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdebug.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextstream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlocale.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qset.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcontiguouscache.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/QGeoCoordinate \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qgeocoordinate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMetaType \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QString \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
-		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariantList \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QJsonObject \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonvalue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborvalue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdatetime.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborcommon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qregularexpression.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qurlquery.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/quuid.h \
-		dp_aspj_map.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgets-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpalette.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfont.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontmetrics.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizepolicy.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcursor.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qkeysequence.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qevent.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfiledevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector2d.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtouchdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qicon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStackedWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qframe.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/QQuickWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qquickwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquickglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqmlglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qtqml-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetworkglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtNetwork/qtnetwork-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qtquick-config.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgrendererinterface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsgnode.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qsggeometry.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qt_windows.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengles2ext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QRectF \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix4x4 \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmatrix4x4.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector3d.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvector4d.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qquaternion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericmatrix.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QEvent \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QMargins \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsurfaceformat.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqml.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlprivate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlparserstatus.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmllist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlpropertyvaluesource.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmetaobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmldebug.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuickWidgets/qtquickwidgetsglobal.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/QQmlContext \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qqmlcontext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQml/qjsvalue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QVBoxLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qboxlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlayoutitem.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgridlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/QQuickView \
-		/usr/include/x86_64-linux-gnu/qt5/QtQuick/qquickview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDockWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdockwidget.h \
-		dp_rwr_polarplot_power_vs_doa.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextoption.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgets \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QtWidgetsDepends \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCore \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtCoreDepends \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracteventdispatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventloop.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractnativeeventfilter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractstate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstracttransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qanimationgroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydataops.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qarraydatapointer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbitarray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbuffer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qbytearraymatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcache.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcalendar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborarray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcbormap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamreader.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfloat16.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcborstreamwriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcollator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineoption.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcommandlineparser.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcoreapplication.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qconcatenatetablesproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qcryptographichash.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdeadlinetimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qelapsedtimer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdir.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qdiriterator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeasingcurve.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qendian.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qeventtransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qexception.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfactoryinterface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfileselector.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QStringList \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfilesystemwatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfinalstate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfutureinterface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrunnable.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresultstore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturesynchronizer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qfuturewatcher.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhistorystate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qidentityproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qisenum.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qitemselectionmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsonarray.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qjsondocument.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibrary.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlibraryinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qversionnumber.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlinkedlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qlockfile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qloggingcategory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmath.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmessageauthenticationcode.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedata.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimedatabase.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qmimetype.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectcleanuphandler.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qoperatingsystemversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qparallelanimationgroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpauseanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpluginloader.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qprocess.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qpropertyanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariantanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qqueue.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qrandom.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qreadwritelock.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qresource.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsavefile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopedvaluerollback.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qscopeguard.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsemaphore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsequentialanimationgroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsettings.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedmemory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignalmapper.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsignaltransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsocketnotifier.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsortfilterproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstack.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstandardpaths.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstatemachine.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstorageinfo.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qstringlistmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsystemsemaphore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporarydir.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtemporaryfile.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextboundaryfinder.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtextcodec.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthread.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadpool.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qthreadstorage.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimeline.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimezone.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtranslator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtransposeproxymodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtypetraits.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwaitcondition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDeadlineTimer \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qwineventnotifier.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qxmlstream.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtcoreversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGui \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QtGuiDepends \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qabstracttextdocumentlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextformat.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qglyphrun.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrawfont.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qfontdatabase.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextcursor.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocument.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessible.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessiblebridge.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qaccessibleplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbackingstore.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qbitmap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qclipboard.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolorspace.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qcolortransform.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdesktopservices.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qdrag.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qgenericpluginfactory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qguiapplication.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qinputmethod.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengine.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qiconengineplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimageiohandler.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagereader.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qimagewriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qmovie.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qoffscreensurface.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglbuffer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglcontext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QScopedPointer \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QSurfaceFormat \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglversionfunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengldebug.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglextrafunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglfunctions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglframebufferobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpaintdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglpixeltransferoptions.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglshaderprogram.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltexture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltextureblitter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QMatrix3x3 \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopengltimerquery.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglvertexarrayobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qopenglwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDeviceWindow \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintdevicewindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QWindow \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintDevice \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QOpenGLContext \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QImage \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagedpaintdevice.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagelayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpagesize.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpaintengine.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpainterpath.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpdfwriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpicture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpictureformatplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qpixmapcache.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qrasterwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qscreen.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSize \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSizeF \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QTransform \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsessionmanager.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstandarditemmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstatictext.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qstylehints.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qsyntaxhighlighter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextobject.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentfragment.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextdocumentwriter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtextlist.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtexttable.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qvalidator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/qtguiversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemdelegate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleoption.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractspinbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qslider.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractslider.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyle.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qrubberband.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractitemview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qabstractscrollarea.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaccessiblewidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qaction.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qactiongroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qapplication.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdesktopwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qbuttongroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcalendarwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcheckbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolordialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolormap.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcolumnview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcombobox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommandlinkbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qpushbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcommonstyle.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qcompleter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatawidgetmapper.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdatetimeedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdial.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdialogbuttonbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdirmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfileiconprovider.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qdrawutil.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qerrormessage.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfiledialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfilesystemmodel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfocusframe.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontcombobox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qfontdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qformlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesture.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgesturerecognizer.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsanchorlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitem.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslayoutitem.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicseffect.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsgridlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsitemanimation.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicslinearlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsproxywidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicswidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsscene.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicssceneevent.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicstransform.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QVector3D \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgraphicsview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollarea.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qgroupbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qheaderview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qinputdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlineedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemdelegate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qitemeditorfactory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeyeventtransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qkeysequenceedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlabel.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlcdnumber.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qlistwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdiarea.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmdisubwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenu.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmenubar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmessagebox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmouseeventtransition.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qopenglwidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qplaintextedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextedit.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qprogressdialog.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qproxystyle.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QCommonStyle \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qradiobutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscroller.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QPointF \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QScrollerProperties \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qscrollerproperties.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QVariant \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qshortcut.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsizegrip.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qspinbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplashscreen.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsplitter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstackedlayout.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstatusbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleditemdelegate.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylefactory.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstylepainter.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qstyleplugin.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qsystemtrayicon.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtableview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtablewidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtextbrowser.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbar.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbox.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtoolbutton.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtooltip.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreeview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidget.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtreewidgetitemiterator.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundogroup.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundostack.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qundoview.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwhatsthis.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidgetaction.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwizard.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsversion.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMessageBox \
-		dp_symbol_draw_polar_plot.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPaintEvent \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QColor \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPainter \
-		dp_rwr_flight_display.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMenu \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QDebug \
-		dp_aspj_loadsettings.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QDialog \
-		DP_LocationFixing_Pro.h \
-		DP_EmitterRelParam.h \
-		dp_aspj_flightPlaybackControl.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtCore/QtMath
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o flightcontroller.o flightcontroller.cpp
 
 DP_LocationFixing_Pro_posix.o: DP_LocationFixing_Pro_posix.cpp dp_aspj_comm.h \
 		DP_Types.h \
@@ -12607,7 +12654,7 @@ DP_LocationFixing_Pro_posix.o: DP_LocationFixing_Pro_posix.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qsharedpointer_impl.h \
 		dp_aspj_structures.h \
-		emittermodel.h \
+		dp_aspj_emitter_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QAbstractListModel \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h \
@@ -12624,7 +12671,7 @@ DP_LocationFixing_Pro_posix.o: DP_LocationFixing_Pro_posix.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSharedDataPointer \
 		/usr/include/x86_64-linux-gnu/qt5/QtPositioning/qpositioningglobal.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QList \
-		flightcontroller.h \
+		dp_aspj_flight_component.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QTimer \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
@@ -13054,8 +13101,14 @@ DP_LocationFixing_Pro_posix.o: DP_LocationFixing_Pro_posix.cpp dp_aspj_comm.h \
 qrc_resources.o: qrc_resources.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o qrc_resources.o qrc_resources.cpp
 
+moc_dp_aspj_emitter_component.o: moc_dp_aspj_emitter_component.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_dp_aspj_emitter_component.o moc_dp_aspj_emitter_component.cpp
+
 moc_dp_aspj_flightPlaybackControl.o: moc_dp_aspj_flightPlaybackControl.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_dp_aspj_flightPlaybackControl.o moc_dp_aspj_flightPlaybackControl.cpp
+
+moc_dp_aspj_flight_component.o: moc_dp_aspj_flight_component.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_dp_aspj_flight_component.o moc_dp_aspj_flight_component.cpp
 
 moc_dp_aspj_loadsettings.o: moc_dp_aspj_loadsettings.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_dp_aspj_loadsettings.o moc_dp_aspj_loadsettings.cpp
@@ -13071,12 +13124,6 @@ moc_dp_rwr_polarplot_power_vs_doa.o: moc_dp_rwr_polarplot_power_vs_doa.cpp
 
 moc_mainwindow.o: moc_mainwindow.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_mainwindow.o moc_mainwindow.cpp
-
-moc_emittermodel.o: moc_emittermodel.cpp 
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_emittermodel.o moc_emittermodel.cpp
-
-moc_flightcontroller.o: moc_flightcontroller.cpp 
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_flightcontroller.o moc_flightcontroller.cpp
 
 ####### Install
 

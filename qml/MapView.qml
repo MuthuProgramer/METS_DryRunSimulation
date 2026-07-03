@@ -21,6 +21,10 @@ Rectangle {
     property bool centerOnAircraft: false
     property real mapZoom: 6.0
 
+    // Aircraft/flight name — shown as a click tooltip on the aircraft
+    property string flightName: "MIG29K"
+    property bool flightNameShown: false   // toggled by clicking the aircraft
+
     // Cinematic "fly-to" — animate zoom changes (e.g. the initial fit) smoothly
     Behavior on mapZoom {
         NumberAnimation { duration: 1400; easing.type: Easing.InOutCubic }
@@ -224,14 +228,58 @@ Rectangle {
                 anchorPoint.y: ewIcon.height          // tower base sits on the location
                 visible: emittersVisible
 
+                // Detected while flying & within range → the icon "emits" signal waves
+                property bool detected: emittersVisible && flightController.isFlying
+                                        && (flightController.currentSegment >= 0)
+                                        && flightController.isEmitterDetected(model.lat, model.lng)
+                property real emitPhase: 0
+                NumberAnimation on emitPhase {
+                    running: emitterDelegate.detected
+                    loops: Animation.Infinite
+                    from: 0; to: 1; duration: 1200
+                }
+                onEmitPhaseChanged: wavesCanvas.requestPaint()
+                onDetectedChanged: wavesCanvas.requestPaint()
+
                 sourceItem: Item {
                     id: ewIcon
-                    width: root.emitterIconSize * 1.5
-                    height: root.emitterIconSize * 1.5
+                    width: root.emitterIconSize * 2.6
+                    height: root.emitterIconSize * 2.6
+                    property real towerW: root.emitterIconSize * 1.5
+                    property real towerH: root.emitterIconSize * 1.5
+
+                    // Expanding red emission waves — only while detected
+                    Canvas {
+                        id: wavesCanvas
+                        anchors.fill: parent
+                        onPaint: {
+                            var wctx = getContext("2d")
+                            wctx.clearRect(0, 0, width, height)
+                            if (!emitterDelegate.detected)
+                                return
+                            var wcx = width / 2
+                            var wNodeY = height - ewIcon.towerH * 0.58
+                            var wMaxR = width * 0.48
+                            wctx.lineWidth = 2
+                            for (var wi = 0; wi < 3; wi++) {
+                                var wph = (emitterDelegate.emitPhase + wi / 3) % 1
+                                var wr = wph * wMaxR
+                                var wa = (1 - wph) * 0.85
+                                wctx.beginPath()
+                                wctx.arc(wcx, wNodeY, wr, -Math.PI * 0.92, -Math.PI * 0.08)
+                                wctx.strokeStyle = "rgba(255,59,48," + wa.toFixed(3) + ")"
+                                wctx.stroke()
+                            }
+                        }
+                    }
 
                     // Modern EW / radar emitter symbol (transmitter tower + emission fan)
                     Canvas {
-                        anchors.fill: parent
+                        id: towerCanvas
+                        width: ewIcon.towerW
+                        height: ewIcon.towerH
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.bottom: parent.bottom
                         onPaint: {
                             var ctx = getContext("2d")
                             var w = width, h = height
@@ -366,7 +414,8 @@ Rectangle {
                     ringCoordinate: flightController.aircraftPosition
                     emitterName: "MIG29K"
                     visible: aircraftRingsVisible
-                    pulseEnabled: flightController.isFlying   // pulse only while flying
+                    pulseEnabled: flightController.isFlying     // pulse only while flying
+                    heading: flightController.aircraftBearing   // head-up: 0° = flight direction
                 }
 
                 // Aircraft in front, centered
@@ -374,13 +423,27 @@ Rectangle {
                     id: aircraftIcon
                     anchors.centerIn: parent
                     bearing: flightController.aircraftBearing
+                    // Scale ONLY the aircraft icon with zoom (clamped so it is
+                    // neither a speck nor oversized). The range rings are scaled
+                    // separately/geographically, so they are not affected by this.
+                    scale: Math.max(0.8, Math.min(2.5, Math.pow(2, mapView.zoomLevel - 10) * 2.5))
+                }
+
+                // Click target over the aircraft — toggles the flight-name tooltip
+                // (rendered as a root overlay so it is never clipped by the rings).
+                MouseArea {
+                    id: aircraftClick
+                    anchors.centerIn: parent
+                    width: 54
+                    height: 54
+                    onClicked: root.flightNameShown = !root.flightNameShown
                 }
             }
 
-            // Keep the aircraft a reasonable on-screen size: scale with zoom but
-            // clamp so it is neither a speck (when the whole path is framed) nor
-            // oversized (when zoomed right in).
-            scale: Math.max(0.8, Math.min(2.5, Math.pow(2, mapView.zoomLevel - 10) * 2.5))
+            // NOTE: no group-level scale here. The 5/10/15/20/25 km range rings
+            // size themselves to true geographic distance at the current zoom
+            // (see EmitterRangeRings.recalibrate()), so they grow when zooming in
+            // and shrink when zooming out — matching the map scale exactly.
         }
 
         // --------------------------------------------------------
@@ -417,19 +480,57 @@ Rectangle {
                 color: Qt.rgba(threatColor.r, threatColor.g, threatColor.b, 0.10 + pulse * 0.20)
                 border.color: threatColor
                 border.width: 2 + pulse * 2.5
-                visible: {
-                    if (!emittersVisible)
-                        return false
 
-                    // Show the range ring ONLY when this emitter is detected while
-                    // flying. Hidden at init, when parked/paused, and after landing.
-                    if (!flightController.isFlying)
-                        return false
+                // Detected ONLY while flying and within this emitter's range.
+                // (currentSegment reference forces re-evaluation as the aircraft moves.)
+                property bool detected: emittersVisible && flightController.isFlying
+                                        && (flightController.currentSegment >= 0)
+                                        && flightController.isEmitterDetected(model.lat, model.lng)
+                visible: detected
 
-                    // Force re-eval every 50ms while flying
-                    var seg = flightController.currentSegment
-                    var result = flightController.isEmitterDetected(model.lat, model.lng)
-                    return result
+                // --- New-threat blink: flash the ring for ~2.5s on first detection ---
+                property real blinkOpacity: 1.0
+                opacity: blinkOpacity
+                onDetectedChanged: {
+                    if (detected) blinkAnim.restart()
+                    else { blinkAnim.stop(); blinkOpacity = 1.0 }
+                }
+                SequentialAnimation {
+                    id: blinkAnim
+                    loops: 5
+                    NumberAnimation { target: emitRing; property: "blinkOpacity"; from: 1.0; to: 0.2; duration: 250 }
+                    NumberAnimation { target: emitRing; property: "blinkOpacity"; from: 0.2; to: 1.0; duration: 250 }
+                }
+            }
+        }
+
+        // (Threat-lock ping circle removed — the emitter ICON now animates the
+        //  emission waves when detected, see LAYER 1.)
+
+        // --------------------------------------------------------
+        // LAYER 5c: LOB STROBE — bearing line from the aircraft to each
+        // detected emitter (RWR strobe-to-threat), strobing while detected.
+        // --------------------------------------------------------
+        MapItemView {
+            model: emitterModel
+            delegate: MapPolyline {
+                id: lobLine
+                z: 3
+                line.width: 2
+                line.color: "#ff3b30"
+                path: [flightController.aircraftPosition, model.coordinate]
+
+                property bool detected: emittersVisible && flightController.isFlying
+                                        && (flightController.currentSegment >= 0)
+                                        && flightController.isEmitterDetected(model.lat, model.lng)
+                visible: detected
+                opacity: 0.3
+
+                SequentialAnimation on opacity {
+                    running: lobLine.detected
+                    loops: Animation.Infinite
+                    NumberAnimation { from: 0.25; to: 1.0; duration: 300 }
+                    NumberAnimation { from: 1.0; to: 0.25; duration: 300 }
                 }
             }
         }
@@ -545,14 +646,16 @@ Rectangle {
     }
 
     // ============================================================
-    // MAP TOOLBAR (right side)
+    // MAP TOOLBAR (right side) — slides in/out via the toggle button
     // ============================================================
+    property bool toolbarVisible: true
+
     MapToolbar {
         id: mapToolbar
-        anchors.right: parent.right
         anchors.top: parent.top
-        anchors.margins: 12
         anchors.topMargin: 60
+        x: root.toolbarVisible ? (parent.width - width - 12) : parent.width
+        Behavior on x { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
 
         // Reflect MapView's actual state so each button's highlight is accurate
         emittersVisible: root.emittersVisible
@@ -582,6 +685,97 @@ Rectangle {
         }
         onResetFlightClicked: {
             flightController.resetFlight()
+        }
+    }
+
+    // ============================================================
+    // MAP TOOLBAR TOGGLE — small pinned button that shows/hides the
+    // map toolbar. Sits at the top-right corner, above the toolbar,
+    // so the two never overlap. Flipping root.toolbarVisible drives
+    // the toolbar's slide animation (see the MapToolbar's Behavior on x).
+    // ============================================================
+    Rectangle {
+        id: toolbarToggle
+        z: 200                                   // keep above the map/toolbar
+        width: 30
+        height: 30
+        radius: 6
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.rightMargin: 12
+        anchors.topMargin: 22
+        opacity: 0.95
+        // subtle hover feedback
+        color: toggleMouse.containsMouse ? "#243352" : "#16213e"
+        border.color: "#2b6e8f"
+        border.width: 1
+
+        // Glyph: "›" when the toolbar is open (click to hide),
+        //        "☰" (hamburger) when hidden (click to show).
+        Text {
+            anchors.centerIn: parent
+            text: root.toolbarVisible ? "›" : "☰"
+            color: "#cfe3ff"
+            font.pixelSize: 16
+            font.bold: true
+        }
+
+        MouseArea {
+            id: toggleMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: root.toolbarVisible = !root.toolbarVisible   // toggle show/hide
+        }
+    }
+
+    // ============================================================
+    // FLIGHT-NAME TOOLTIP — pops in above the aircraft when clicked.
+    // Rendered here (root overlay) so it is never clipped by the rings,
+    // and it follows the aircraft as it moves / the map pans & zooms.
+    // ============================================================
+    Item {
+        id: flightNameTip
+        z: 9998
+        visible: opacity > 0.01
+
+        // Aircraft screen position (referencing center/zoom/aircraftPosition
+        // forces this to re-evaluate as the map or the aircraft moves).
+        property point scr: {
+            var c = mapView.center; var zz = mapView.zoomLevel
+            var ap = flightController.aircraftPosition
+            return (mapView.width > 0 && ap && ap.isValid)
+                   ? mapView.fromCoordinate(ap, false) : Qt.point(0, 0)
+        }
+        x: mapView.x + scr.x - fnBg.width / 2
+        y: mapView.y + scr.y - fnBg.height - 42     // float above the aircraft
+
+        // Pop-in / fade animation driven by the click flag
+        opacity: root.flightNameShown ? 1.0 : 0.0
+        scale: root.flightNameShown ? 1.0 : 0.6
+        transformOrigin: Item.Bottom
+        Behavior on opacity { NumberAnimation { duration: 150 } }
+        Behavior on scale { NumberAnimation { duration: 190; easing.type: Easing.OutBack } }
+
+        Rectangle {
+            id: fnBg
+            width: fnText.implicitWidth + 16
+            height: fnText.implicitHeight + 10
+            radius: 6
+            color: "#0a1622"
+            border.color: "#2ecc71"
+            border.width: 1
+            opacity: 0.96
+
+            Text {
+                id: fnText
+                anchors.centerIn: parent
+                text: root.flightName
+                color: "#2ecc71"
+                font.bold: true
+                font.pixelSize: 12
+                font.family: "Consolas, monospace"
+            }
         }
     }
 

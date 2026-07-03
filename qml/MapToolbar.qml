@@ -55,10 +55,11 @@ Rectangle {
         { type: "measure", tip: "Measure Distance" },
         { type: "rings",   tip: "Range Rings" },
         { type: "bearing", tip: "Auto Bearing" },
-        { sep: true },
-        { type: "start",   tip: "Start Flight" },
-        { type: "stop",    tip: "Stop Flight" },
-        { type: "reset",   tip: "Reset Flight" }
+        // Transport controls hidden from the map toolbar for now (kept in code).
+        { sep: true,       hidden: true },
+        { type: "start",   tip: "Start Flight", hidden: true },
+        { type: "stop",    tip: "Stop Flight",  hidden: true },
+        { type: "reset",   tip: "Reset Flight", hidden: true }
     ]
 
     function isChecked(t) {
@@ -250,7 +251,8 @@ Rectangle {
 
             delegate: Item {
                 width: 40
-                height: modelData.sep ? 11 : 40
+                visible: !modelData.hidden
+                height: modelData.hidden ? 0 : (modelData.sep ? 11 : 40)
                 anchors.horizontalCenter: parent.horizontalCenter
 
                 // Separator

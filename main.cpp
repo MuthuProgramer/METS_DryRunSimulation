@@ -1,5 +1,6 @@
 #include <QApplication>
 #include <QIcon>
+#include <QStyleFactory>
 #include "mainwindow.h"
 
 /**
@@ -14,6 +15,10 @@
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
+
+    // Force the Fusion style so the app looks identical on Windows and Linux
+    // (the native Windows style ignores much of the widget/dock QSS).
+    QApplication::setStyle(QStyleFactory::create("Fusion"));
 
     // Application metadata
 //    app.setOrganizationName("DTARANG");

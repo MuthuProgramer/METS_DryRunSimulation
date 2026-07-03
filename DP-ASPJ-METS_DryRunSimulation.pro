@@ -23,7 +23,9 @@ DEFINES += QT_DEPRECATED_WARNINGS
 # ============================================================
 SOURCES += \
     DP_EmitterRelParam.cpp \
+    dp_aspj_emitter_component.cpp \
     dp_aspj_flightPlaybackControl.cpp \
+    dp_aspj_flight_component.cpp \
     dp_aspj_loadsettings.cpp \
     dp_aspj_map.cpp \
     dp_rwr_flight_display.cpp \
@@ -32,9 +34,7 @@ SOURCES += \
     dp_spline_interpolation.cpp \
     dp_symbol_draw_polar_plot.cpp \
     main.cpp \
-    mainwindow.cpp \
-    emittermodel.cpp \
-    flightcontroller.cpp
+    mainwindow.cpp
 
 # ============================================================
 # HEADERS
@@ -44,7 +44,9 @@ HEADERS += \
     DP_LocationFixing_Pro.h \
     DP_Types.h \
     dp_aspj_comm.h \
+    dp_aspj_emitter_component.h \
     dp_aspj_flightPlaybackControl.h \
+    dp_aspj_flight_component.h \
     dp_aspj_loadsettings.h \
     dp_aspj_macros.h \
     dp_aspj_map.h \
@@ -53,9 +55,7 @@ HEADERS += \
     dp_rwr_polarplot_power_vs_doa.h \
     dp_spline_interpolation.h \
     dp_symbol_draw_polar_plot.h \
-    mainwindow.h \
-    emittermodel.h \
-    flightcontroller.h
+    mainwindow.h
 
 # ============================================================
 # UI FORMS (compiled by uic)

@@ -15,6 +15,12 @@ Item {
     property var ringDistances: [5000, 10000, 15000, 20000, 25000] // meters
     property color ringColor: "#2ecc71"   // green by default, set to "#e74c3c" for emitter-specific rings
 
+    // Aircraft heading in degrees. The degree scale is drawn "head-up": 0° points
+    // along this heading (the aircraft nose / flight direction) and increases
+    // clockwise, so the whole angle ring rotates as the aircraft turns.
+    property real heading: 0
+    onHeadingChanged: canvas.requestPaint()
+
     // Radar pulse "ping": an expanding + fading ring drawn on an overlay canvas
     property bool pulseEnabled: true
     property int  pulseDuration: 2500   // ms per pulse cycle
@@ -100,26 +106,33 @@ Item {
                 ctx.lineWidth = (i === pixelRadii.length - 1) ? 2 : 1;
                 ctx.stroke();
 
-                ctx.fillStyle = ringClr;
-                ctx.font = "bold 10px sans-serif";
-                ctx.textAlign = "left";
-                ctx.textBaseline = "middle";
-                ctx.fillText(distKm + " km", cx + r + 4, cy - 2);
+                // Distance labels (5 km, 10 km, ...) commented out — they overlapped
+                // the head-up degree ticks/labels. Keep the angle markings only.
+                // ctx.fillStyle = ringClr;
+                // ctx.font = "bold 10px sans-serif";
+                // ctx.textAlign = "left";
+                // ctx.textBaseline = "middle";
+                // ctx.fillText(distKm + " km", cx + r + 4, cy - 2);
             }
 
-            // --- DEGREE TICK MARKS & LABELS on outer ring ---
+            // --- DEGREE TICK MARKS & LABELS on outer ring (head-up) ---
+            // deg is a RELATIVE bearing (0° at the nose). Its on-screen direction
+            // is the absolute compass bearing (heading + deg); on a north-up map a
+            // compass bearing θ maps to the unit vector (sin θ, -cos θ).
             var outerR = pixelRadii[pixelRadii.length - 1];
             if (outerR > 0) {
                 for (var deg = 0; deg < 360; deg += 15) {
-                    var rad = deg * Math.PI / 180;
+                    var bearing = (root.heading + deg) * Math.PI / 180;
+                    var ux = Math.sin(bearing);
+                    var uy = -Math.cos(bearing);
                     var isMajor = (deg % 45 === 0);
                     var tickInner = outerR - (isMajor ? 10 : 5);
                     var tickOuter = outerR + (isMajor ? 3 : 2);
 
-                    var x1 = cx + tickInner * Math.cos(rad);
-                    var y1 = cy + tickInner * Math.sin(rad);
-                    var x2 = cx + tickOuter * Math.cos(rad);
-                    var y2 = cy + tickOuter * Math.sin(rad);
+                    var x1 = cx + tickInner * ux;
+                    var y1 = cy + tickInner * uy;
+                    var x2 = cx + tickOuter * ux;
+                    var y2 = cy + tickOuter * uy;
 
                     ctx.strokeStyle = ringClr;
                     ctx.lineWidth = isMajor ? 2 : 1;
@@ -130,8 +143,8 @@ Item {
 
                     if (isMajor) {
                         var labelR = outerR + 18;
-                        var lx = cx + labelR * Math.cos(rad);
-                        var ly = cy + labelR * Math.sin(rad);
+                        var lx = cx + labelR * ux;
+                        var ly = cy + labelR * uy;
                         ctx.fillStyle = ringClr;
                         ctx.font = "bold 9px sans-serif";
                         ctx.textAlign = "center";
@@ -141,22 +154,28 @@ Item {
                 }
             }
 
-            // --- CROSSHAIR ---
+            // --- CROSSHAIR (rotated to the heading: one axis along the nose 0°/180°,
+            //     the other along 90°/270°) ---
+            var hRad = root.heading * Math.PI / 180;
+            var noseX = Math.sin(hRad),  noseY = -Math.cos(hRad);   // 0° (nose) direction
+            var perpX = -noseY,          perpY = noseX;             // 90° direction
+            var chL = outerR + 10;
             ctx.strokeStyle = ringClr;
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(cx, cy - outerR - 10);
-            ctx.lineTo(cx, cy + outerR + 10);
-            ctx.moveTo(cx - outerR - 10, cy);
-            ctx.lineTo(cx + outerR + 10, cy);
+            ctx.moveTo(cx - noseX * chL, cy - noseY * chL);
+            ctx.lineTo(cx + noseX * chL, cy + noseY * chL);
+            ctx.moveTo(cx - perpX * chL, cy - perpY * chL);
+            ctx.lineTo(cx + perpX * chL, cy + perpY * chL);
             ctx.stroke();
 
-            // --- EMITTER NAME LABEL ---
-            ctx.fillStyle = "#2c3e50";
-            ctx.font = "bold 11px sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "bottom";
-            ctx.fillText(emitterName, cx, cy - outerR - 14);
+            // --- NAME LABEL removed — the flight name is now shown as a click
+            //     tooltip on the aircraft (see MapView LAYER 4). ---
+            // ctx.fillStyle = "#2c3e50";
+            // ctx.font = "bold 11px sans-serif";
+            // ctx.textAlign = "center";
+            // ctx.textBaseline = "bottom";
+            // ctx.fillText(emitterName, cx, cy - outerR - 14);
         }
     }
 
