@@ -488,6 +488,7 @@ qrc_resources.cpp: resources.qrc \
 		qml/AircraftItem.qml \
 		qml/MapView.qml \
 		qml/EmitterRangeRings.qml \
+		qml/MeasureTool.qml \
 		icons/emitter.png \
 		icons/app_ew.png \
 		icons/Fighter.png \
@@ -8822,7 +8823,9 @@ dp_aspj_map.o: dp_aspj_map.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGraphicsObject \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QFileDialog \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QToolBar \
-		/usr/include/x86_64-linux-gnu/qt5/QtGui/QShowEvent
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QShowEvent \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMenuBar \
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStatusBar
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_aspj_map.o dp_aspj_map.cpp
 
 dp_rwr_flight_display.o: dp_rwr_flight_display.cpp dp_aspj_comm.h \

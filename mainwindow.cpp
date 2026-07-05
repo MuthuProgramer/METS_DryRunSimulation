@@ -130,6 +130,11 @@ void MainWindow::Update_GUI()
     pPlaybackDock->setController(g_SDP_ASPJ_Handle.pm_cobj_flightController);
     g_SDP_ASPJ_Handle.pm_cobj_flightPlaybackCtrl = pPlaybackDock;
 
+    /// - Make sure the dock is visible and floated to the front (guards against
+    ///   a platform docking the split panel collapsed or behind another dock)
+    pPlaybackDock->setVisible(true);
+    pPlaybackDock->raise();
+
     /// - Save the initial dock layout and window geometry
     cm_qbarrState = saveState(0);
     cm_qbarrGeometry = saveGeometry();

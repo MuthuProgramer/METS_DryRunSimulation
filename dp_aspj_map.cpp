@@ -22,6 +22,9 @@
 #include <QFileDialog>
 #include <QToolBar>
 #include <QShowEvent>
+#include <QDockWidget>
+#include <QMenuBar>
+#include <QStatusBar>
 
 /*!
  *  \fn     dp_aspj_map::dp_aspj_map(QWidget *parent)
@@ -159,5 +162,86 @@ void dp_aspj_map::setupQmlContext()
         /// - Load the QML map view and add the widget to the map layout
         m_mapWidget->setSource(QUrl("qrc:/qml/MapView.qml"));
         m_pUi->dp_aspj_flightmap->addWidget(m_mapWidget);
+    }
+}
+
+/*!
+ *  \fn     void dp_aspj_map::DP_ToggleFullScreen()
+ *  \brief  VLC-style full-screen toggle for the map. First call: remember and
+ *          hide every visible dock/toolbar plus the menu bar and status bar of
+ *          the parent main window, then show the window full-screen so only the
+ *          map remains. Second call: restore exactly what was hidden and the
+ *          previous (maximised/normal) window state. Called from the QML
+ *          full-screen button via the "dpAspjMap" context property.
+ *
+ *  \author Sriram J
+ *  \date   05 July 2026
+ *
+ *  \retval : NA
+ */
+void dp_aspj_map::DP_ToggleFullScreen()
+{
+    /// - Top-level main window that owns the docks/toolbars/menus, resolved up front
+    QMainWindow *pMainWindow = qobject_cast<QMainWindow *>(this->window());
+
+    /// - Only act when the widget actually lives inside a QMainWindow
+    if (pMainWindow != nullptr)
+    {
+        if (m_bFullScreen == false)
+        {
+            /// - ENTER full screen ------------------------------------------------
+            /// - Start from a clean record of what we hide
+            m_qlHiddenChrome.clear();
+
+            /// - Hide every currently-visible dock widget (flight display, playback…)
+            for (QDockWidget *pDock : pMainWindow->findChildren<QDockWidget *>())
+            {
+                if (pDock->isVisible() == true)
+                {
+                    m_qlHiddenChrome.append(pDock);
+                    pDock->hide();
+                }
+            }
+
+            /// - Hide every currently-visible toolbar (emitter control, etc.)
+            for (QToolBar *pToolBar : pMainWindow->findChildren<QToolBar *>())
+            {
+                if (pToolBar->isVisible() == true)
+                {
+                    m_qlHiddenChrome.append(pToolBar);
+                    pToolBar->hide();
+                }
+            }
+
+            /// - Hide the menu bar if present and visible
+            if (pMainWindow->menuBar() != nullptr && pMainWindow->menuBar()->isVisible() == true)
+            {
+                m_qlHiddenChrome.append(pMainWindow->menuBar());
+                pMainWindow->menuBar()->hide();
+            }
+
+            /// - Hide the status bar if present and visible
+            if (pMainWindow->statusBar() != nullptr && pMainWindow->statusBar()->isVisible() == true)
+            {
+                m_qlHiddenChrome.append(pMainWindow->statusBar());
+                pMainWindow->statusBar()->hide();
+            }
+
+            /// - NOTE: the window state itself is left untouched (no showFullScreen).
+            ///   Only the surrounding widgets are hidden, so the map simply fills
+            ///   the existing application window — the title bar / taskbar stay put.
+            m_bFullScreen = true;
+        }
+        else
+        {
+            /// - EXIT map-maximise -----------------------------------------------
+            /// - Show again every widget we hid on the way in (original layout)
+            for (QWidget *pWidget : m_qlHiddenChrome)
+            {
+                pWidget->show();
+            }
+            m_qlHiddenChrome.clear();
+            m_bFullScreen = false;
+        }
     }
 }

@@ -21,6 +21,7 @@ Rectangle {
     border.width: 1
 
     // Signals for each button
+    signal homeClicked()               // reset the map back to the default (fitted) view
     signal mapLayersClicked()
     signal emitterLocationClicked()
     signal lobHistoryClicked()
@@ -48,6 +49,7 @@ Rectangle {
 
     // Button definitions (sep:true → separator line)
     property var buttons: [
+        { type: "home",    tip: "Home — Reset to Default View" },
         { type: "layers",  tip: "Map Layers (Satellite / Normal)" },
         { type: "emitter", tip: "Emitter Locations" },
         { type: "lob",     tip: "LOB History" },
@@ -78,6 +80,7 @@ Rectangle {
         // Emit only — the active states are owned by MapView and bound back in,
         // so the checked highlight always matches the real layer visibility.
         switch (t) {
+        case "home":    root.homeClicked(); break
         case "layers":  root.mapLayersClicked(); break
         case "emitter": root.emitterLocationClicked(); break
         case "lob":     root.lobHistoryClicked(); break
@@ -107,6 +110,29 @@ Rectangle {
         var a, i
 
         switch (type) {
+
+        case "home":     // house — reset map to the default (fitted) view
+            // roof
+            ctx.beginPath()
+            ctx.moveTo(cx - s, cy - s * 0.05)
+            ctx.lineTo(cx, cy - s * 0.85)
+            ctx.lineTo(cx + s, cy - s * 0.05)
+            ctx.stroke()
+            // walls
+            ctx.beginPath()
+            ctx.moveTo(cx - s * 0.72, cy - s * 0.05)
+            ctx.lineTo(cx - s * 0.72, cy + s * 0.8)
+            ctx.lineTo(cx + s * 0.72, cy + s * 0.8)
+            ctx.lineTo(cx + s * 0.72, cy - s * 0.05)
+            ctx.stroke()
+            // door
+            ctx.beginPath()
+            ctx.moveTo(cx - s * 0.22, cy + s * 0.8)
+            ctx.lineTo(cx - s * 0.22, cy + s * 0.28)
+            ctx.lineTo(cx + s * 0.22, cy + s * 0.28)
+            ctx.lineTo(cx + s * 0.22, cy + s * 0.8)
+            ctx.stroke()
+            break
 
         case "layers":   // stacked map layers
             ctx.beginPath()

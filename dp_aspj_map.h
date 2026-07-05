@@ -72,6 +72,19 @@ public:
      */
     void DP_BindMapModelToQML(CDP_EmitterModel *in_pcEmitterModel, CDP_FlightController *in_pcFlightController);
 
+    /**
+     *  \brief      Toggles a VLC-style maximised map view WITHIN the application
+     *              window (the window itself is not sent to OS full-screen). On
+     *              the first call it remembers and hides every visible dock,
+     *              toolbar, the menu bar and the status bar of the parent
+     *              QMainWindow, so the map fills the existing window. The next
+     *              call restores exactly what was hidden (the original layout).
+     *              Q_INVOKABLE so the QML button (dpAspjMap) can call it.
+     *  \author     Sriram J
+     *  \date       05 July 2026
+     */
+    Q_INVOKABLE void DP_ToggleFullScreen();
+
 private slots:
 
 
@@ -90,6 +103,9 @@ private:
     QQuickWidget    *m_mapWidget = nullptr;     /*!< QQuickWidget hosting the QML map view */
 
     QToolBar        *m_emitterToolBar = nullptr;/*!< Top toolbar for emitter control */
+
+    bool             m_bFullScreen = false;    /*!< True while the map is maximised inside the window */
+    QList<QWidget *> m_qlHiddenChrome;         /*!< Widgets hidden while map is maximised (restored on exit) */
 };
 
 #endif /*#ifndef DP_ASPJ_MAP_H*/

@@ -15,11 +15,10 @@ Item {
     property var ringDistances: [5000, 10000, 15000, 20000, 25000] // meters
     property color ringColor: "#2ecc71"   // green by default, set to "#e74c3c" for emitter-specific rings
 
-    // Aircraft heading in degrees. The degree scale is drawn "head-up": 0° points
-    // along this heading (the aircraft nose / flight direction) and increases
-    // clockwise, so the whole angle ring rotates as the aircraft turns.
+    // Aircraft heading in degrees. Retained for callers, but the ring's degree
+    // scale and crosshair are drawn north-up (fixed to true N/E/S/W) and do NOT
+    // rotate with this heading — see the tick/crosshair drawing below.
     property real heading: 0
-    onHeadingChanged: canvas.requestPaint()
 
     // Radar pulse "ping": an expanding + fading ring drawn on an overlay canvas
     property bool pulseEnabled: true
@@ -115,14 +114,15 @@ Item {
                 // ctx.fillText(distKm + " km", cx + r + 4, cy - 2);
             }
 
-            // --- DEGREE TICK MARKS & LABELS on outer ring (head-up) ---
-            // deg is a RELATIVE bearing (0° at the nose). Its on-screen direction
-            // is the absolute compass bearing (heading + deg); on a north-up map a
-            // compass bearing θ maps to the unit vector (sin θ, -cos θ).
+            // --- DEGREE TICK MARKS & LABELS on outer ring (north-up / fixed) ---
+            // deg is an ABSOLUTE compass bearing (0° = true North, 90° = East,
+            // 180° = South, 270° = West) and does NOT rotate with the aircraft.
+            // On a north-up map a compass bearing θ maps to the unit vector
+            // (sin θ, -cos θ).
             var outerR = pixelRadii[pixelRadii.length - 1];
             if (outerR > 0) {
                 for (var deg = 0; deg < 360; deg += 15) {
-                    var bearing = (root.heading + deg) * Math.PI / 180;
+                    var bearing = deg * Math.PI / 180;
                     var ux = Math.sin(bearing);
                     var uy = -Math.cos(bearing);
                     var isMajor = (deg % 45 === 0);
@@ -154,11 +154,10 @@ Item {
                 }
             }
 
-            // --- CROSSHAIR (rotated to the heading: one axis along the nose 0°/180°,
-            //     the other along 90°/270°) ---
-            var hRad = root.heading * Math.PI / 180;
-            var noseX = Math.sin(hRad),  noseY = -Math.cos(hRad);   // 0° (nose) direction
-            var perpX = -noseY,          perpY = noseX;             // 90° direction
+            // --- CROSSHAIR (fixed north-up: vertical axis = N/S, horizontal = E/W;
+            //     does NOT rotate with the aircraft heading) ---
+            var noseX = 0,  noseY = -1;   // North (0°) direction
+            var perpX = 1,  perpY = 0;    // East (90°) direction
             var chL = outerR + 10;
             ctx.strokeStyle = ringClr;
             ctx.lineWidth = 1;

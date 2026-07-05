@@ -137,31 +137,43 @@ void CDP_FlightPlaybackControl::buildUi()
     // A plain QWidget won't paint its stylesheet background under some styles
     // (e.g. native Windows) unless this attribute is set.
     bar->setAttribute(Qt::WA_StyledBackground, true);
+    // IMPORTANT: every selector is scoped under "#flightControlBar" so these
+    // rules out-specify the application theme (e.g. Charcoal.qss applies a
+    // generic "QPushButton { background-color:#455364 }" on the MainWindow,
+    // which cascades into this dock). A bare "QPushButton" selector here has
+    // the SAME specificity as the theme's and gets overridden on some
+    // platforms/styles — hence the buttons appeared un-coloured on Linux while
+    // looking fine on Windows. The "#flightControlBar" id prefix guarantees a
+    // higher specificity, so the transport bar keeps its colours everywhere.
     bar->setStyleSheet(QStringLiteral(
         "#flightControlBar { background:#2c3142; }"
         // visible transport buttons
-        "QPushButton { background:#3a3f52; color:#ffffff; border:1px solid #4a5068; border-radius:8px; padding:6px 12px; font-weight:bold; }"
-        "QPushButton:hover { background:#4a5068; }"
-        "QPushButton:pressed { background:#5a6280; }"
-        "QPushButton:disabled { background:#2a2e3c; color:#666666; }"
+        "#flightControlBar QPushButton { background:#3a3f52; color:#ffffff; border:1px solid #4a5068; border-radius:8px; padding:6px 12px; font-weight:bold; }"
+        "#flightControlBar QPushButton:hover { background:#4a5068; }"
+        "#flightControlBar QPushButton:pressed { background:#5a6280; }"
+        "#flightControlBar QPushButton:disabled { background:#2a2e3c; color:#666666; }"
         // accent play/pause button
-        "QPushButton#playButton { background:#3fa7ff; border-color:#3fa7ff; }"
-        "QPushButton#playButton:hover { background:#5cb6ff; }"
-        "QPushButton#playButton:pressed { background:#2f8fe0; }"
+        "#flightControlBar QPushButton#playButton { background:#3fa7ff; border-color:#3fa7ff; }"
+        "#flightControlBar QPushButton#playButton:hover { background:#5cb6ff; }"
+        "#flightControlBar QPushButton#playButton:pressed { background:#2f8fe0; }"
         // loop button turns green + glows when active
-        "QPushButton#loopButton:checked { background:#19e3b1; border-color:#19e3b1; color:#08131f; }"
-        "QPushButton#loopButton:checked:hover { background:#3ff0c4; }"
+        "#flightControlBar QPushButton#loopButton:checked { background:#19e3b1; border-color:#19e3b1; color:#08131f; }"
+        "#flightControlBar QPushButton#loopButton:checked:hover { background:#3ff0c4; }"
         // slider styling
-        "QSlider::groove:horizontal { height:6px; background:#4a5068; border-radius:3px; }"
-        "QSlider::sub-page:horizontal {"
+        "#flightControlBar QSlider::groove:horizontal { height:6px; background:#4a5068; border-radius:3px; }"
+        "#flightControlBar QSlider::sub-page:horizontal {"
         " background:qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #3fa7ff, stop:1 #6ad0ff);"
         " border-radius:3px; }"
-        "QSlider::handle:horizontal { width:14px; margin:-5px 0; background:#ffffff;"
+        "#flightControlBar QSlider::handle:horizontal { width:14px; margin:-5px 0; background:#ffffff;"
         " border:2px solid #3fa7ff; border-radius:8px; }"
-        "QSlider::handle:horizontal:hover { background:#eaf6ff; }"
+        "#flightControlBar QSlider::handle:horizontal:hover { background:#eaf6ff; }"
         // progress label
-        "QLabel { color:#ffffff; font:600 11px 'monospace'; }"
+        "#flightControlBar QLabel { color:#ffffff; font:600 11px 'monospace'; }"
     ));
+
+    // Guarantee the dock always has a usable size so a dock-area splitter can
+    // never collapse it to zero height/width (which would make it "not appear").
+    bar->setMinimumSize(240, 92);
 
     QVBoxLayout *layout = new QVBoxLayout(bar);
     layout->setContentsMargins(12, 8, 12, 8);

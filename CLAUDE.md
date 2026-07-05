@@ -12,25 +12,32 @@ Single QML entry point: **`MapView.qml`** — loaded by `QQuickWidget` inside th
 
 ### Prerequisites
 - Qt 5.14.2 with modules: `core`, `gui`, `widgets`, `qml`, `quick`, `quickwidgets`, `location`, `positioning`
-- Compiler: MinGW or MSVC (Windows)
-- External library: `LFLIB/DF_LibGeneration.dll` (linked via qmake `LIBS`)
+- Compiler: GCC (Linux), or MinGW / MSVC (Windows)
+
+### Geodesy library is platform-split (important)
+The geodesy routines come from `LFLIB/DF_LibGeneration`, which ships **only** as a Windows DLL + MinGW import library. The `.pro` splits by platform:
+- **Windows**: links the prebuilt lib — `win32: LIBS += -lDF_LibGeneration`
+- **Non-Windows (Linux/macOS)**: compiles a native reimplementation, `DP_LocationFixing_Pro_posix.cpp`, instead of linking the DLL
+
+So on Linux there is **no** DLL dependency. If you change geodesy behavior, keep `DP_LocationFixing_Pro_posix.cpp` and the Windows lib in sync.
 
 ### Build Commands
 ```bash
 qmake DP-ASPJ-METS_DryRunSimulation.pro
+make               # GCC / MinGW  (Linux: plain `make`)
 nmake              # MSVC
-mingw32-make       # MinGW
 ```
+The dev machine here is Linux; the resulting binary is `./DP-ASPJ-METS_DryRunSimulation`. A `compile_commands.json` is present for clangd/tooling.
 
 ### Run in Qt Creator
 1. Open `DP-ASPJ-METS_DryRunSimulation.pro` in Qt Creator
-2. Configure your kit (MinGW or MSVC)
+2. Configure your kit (GCC / MinGW / MSVC)
 3. Build and Run
 
 ### Debug Builds
 ```bash
 qmake DP-ASPJ-METS_DryRunSimulation.pro CONFIG+=debug_and_release
-nmake debug          # or mingw32-make debug
+make debug           # or nmake debug (MSVC)
 ```
 
 ## Architecture
@@ -53,11 +60,12 @@ DP-ASPJ-METS_DryRunSimulation/
 │   ├── dp_aspj_loadsettings.h/.cpp (cloadsettings.ui)  # CLoadSettings dialog — load CSVs, set waypoints, speed
 │   ├── dp_aspj_flightPlaybackControl.h/.cpp      # CDP_FlightPlaybackControl — VLC-style QDockWidget transport bar
 │   ├── DP_EmitterRelParam.h/.cpp                 # Emitter relative parameter calculations
-│   └── DP_LocationFixing_Pro.h                   # Location fixing utilities
+│   ├── DP_LocationFixing_Pro.h                   # Location fixing utilities (Windows path)
+│   └── DP_LocationFixing_Pro_posix.cpp           # POSIX geodesy impl — built on non-Windows in place of the DLL
 │
 ├── C++ Data Models (exposed to QML via setContextProperty in dp_aspj_map.cpp)
-│   ├── emittermodel.h/.cpp     # CDP_EmitterModel — QAbstractListModel of emitter markers
-│   └── flightcontroller.h/.cpp # CDP_FlightController — aircraft flight simulation (waypoints, interpolation, bearing)
+│   ├── dp_aspj_emitter_component.h/.cpp   # CDP_EmitterModel — QAbstractListModel of emitter markers
+│   └── dp_aspj_flight_component.h/.cpp    # CDP_FlightController — aircraft flight sim (waypoints, interpolation, bearing)
 │
 ├── Shared Constants & Types
 │   ├── dp_aspj_comm.h          # Master include — aggregates all module headers (avoid circular deps)
@@ -93,11 +101,13 @@ DP-ASPJ-METS_DryRunSimulation/
 
 ### C++ Backend
 > Note: the C++ classes use a `CDP_` prefix while their files/QML context names do not.
-- **CDP_EmitterModel** (`emittermodel.h`): `QAbstractListModel` with roles `NameRole`, `CoordinateRole`, `LatRole`, `LngRole`. Supports CSV loading, bounding circle calculation, and spline-interpolated emitter path. Connected to the flight controller via `setFlightController()`. Exposed as `emitterModel` to QML.
-- **CDP_FlightController** (`flightcontroller.h`): Manages aircraft simulation with waypoints, `QTimer`-based position interpolation at 20 Hz (50ms interval), bearing calculation via `QGeoCoordinate::azimuthTo()`. Default speed: 20000 m/s (~Mach 58). Q_INVOKABLE methods: `startFlight()`, `stopFlight()`, `resetFlight()`, `addWaypoint()`, `setSpeed()`, `autoFitMapToPath()`. Q_PROPERTY signals drive QML reactivity. Exposed as `flightController` to QML.
+- **CDP_EmitterModel** (`dp_aspj_emitter_component.h`): `QAbstractListModel` with roles `NameRole`, `CoordinateRole`, `LatRole`, `LngRole`. Supports CSV loading, bounding circle calculation, and spline-interpolated emitter path. Connected to the flight controller via `setFlightController()`. Exposed as `emitterModel` to QML.
+- **CDP_FlightController** (`dp_aspj_flight_component.h`): Manages aircraft simulation with waypoints, `QTimer`-based position interpolation at 20 Hz (50ms interval), bearing calculation via `QGeoCoordinate::azimuthTo()`. Default speed: 20000 m/s (~Mach 58). Q_INVOKABLE methods: `startFlight()`, `stopFlight()`, `resetFlight()`, `addWaypoint()`, `setSpeed()`, `autoFitMapToPath()`. Q_PROPERTY signals drive QML reactivity. Exposed as `flightController` to QML.
 - **CDP_FlightPlaybackControl** (`dp_aspj_flightPlaybackControl.h`): Reusable VLC-style `QDockWidget` transport bar (prev / play-pause / stop / next + seek slider). Holds no flight logic — bind to a `CDP_FlightController` via `setController()`; it only drives and reflects controller state.
 - **CLoadSettings** (`dp_aspj_loadsettings.h`, form `cloadsettings.ui`): QDialog for loading waypoints CSV, emitter CSV, and setting aircraft speed. Emits signals for file paths and speed changes.
-- **dp_aspj_map** (`dp_aspj_map.h`): Widget container hosting `QQuickWidget` (promoted in `.ui` to load QML). Wires the QML context in `dp_aspj_map.cpp` via `setContextProperty()` — exposes `emitterModel`, `flightController`, and `dpAspjMap` (this widget). Also creates a top `QToolBar` on show for emitter control.
+- **dp_aspj_map** (`dp_aspj_map.h`): Widget container hosting `QQuickWidget` (promoted in `.ui` to load QML). Wires the QML context in `dp_aspj_map.cpp` via `setContextProperty()` — exposes `emitterModel`, `flightController`, `dpAspjMap` (this widget), and `g_bUseOnlineMap` (bool selecting the online tile server vs. offline tiles). Also creates a top `QToolBar` on show for emitter control.
+
+> The model/controller instances are **not** `new`'d in `dp_aspj_map.cpp`; they live on the global `g_SDP_ASPJ_Handle` (`pm_cobj_emitterModel`, `pm_cobj_flightController`) and are only bound to the QML context here. Note also that stale `emittermodel.*` / `flightcontroller.*` object/moc artifacts from the pre-rename layout may linger in the build tree — the current source files are `dp_aspj_emitter_component.*` and `dp_aspj_flight_component.*`.
 
 ### Shared Types & Constants
 - **DP_Types.h**: Platform-agnostic types (`U8BIT`, `U16BIT`, `FDOUBLE`, etc.) with MSVC/GCC compatibility.
@@ -153,9 +163,10 @@ Default: `Charcoal.qss` (applied in `MainWindow::on_action_Default_Theme_trigger
 
 | Task | Files to Edit |
 |------|--------------|
-| Change emitter locations | `Inputs/Emitters_lat_lang.csv` or `emittermodel.cpp` (CSV loading) |
+| Change emitter locations | `Inputs/Emitters_lat_lang.csv` or `dp_aspj_emitter_component.cpp` (CSV loading) |
 | Change flight waypoints | `Inputs/Waypoints_lat_lang.csv` or `cloadsettings.ui` |
-| Change aircraft speed | `flightcontroller.cpp` (`m_speed`, default 20000 m/s) |
+| Change aircraft speed | `dp_aspj_flight_component.cpp` (`m_speed`, default 20000 m/s) |
+| Change geodesy math (Linux) | `DP_LocationFixing_Pro_posix.cpp` (POSIX build; Windows uses the DLL) |
 | Modify QML map view | `qml/MapView.qml` (the only QML entry point) |
 | Add new QML component | New `.qml` + add to `resources.qrc` |
 | Change UI theme | `Res/Style/` — create `.qss` file, add action in `mainwindow.cpp` |
@@ -174,5 +185,7 @@ Default: `Charcoal.qss` (applied in `MainWindow::on_action_Default_Theme_trigger
 - `g_SDP_ASPJ_Handle` (global `S_DP_ASPJ_HANDLE`) is defined in `mainwindow.cpp`
 - Aircraft speed: default 20000 m/s (~Mach 58), updated every 50ms via `QTimer`
 - Spline interpolation: distance-parameterized, non-matrix natural cubic splines with 50 points per segment
+- Map source is switchable: `g_bUseOnlineMap` (context property set in `dp_aspj_map.cpp`) chooses the online tile server vs. offline tiles in `MapView.qml`
+- **Coding standard**: new/edited C/C++ must follow the mandatory **SDG Coding Guidelines** — Hungarian-ish naming, single `return` per function, Doxygen comment per declaration, opening brace on its own line, fixed-width types from `DP_Types.h` (`U8BIT`/`U16BIT`/`FDOUBLE`, …). Match the surrounding code.
 - Git remote: `https://git.datapatterns.co.in/yib2815_8222_jammer_pod/sdg/mets/mets_dryrunsimulation.git`
 - The `.claude/` directory contains code review prompt files for C-style checks (null pointer, array bounds, memory leaks, etc.) but this is a C++/Qt project — those prompts may not be directly applicable

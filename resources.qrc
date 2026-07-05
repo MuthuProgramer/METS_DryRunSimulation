@@ -5,6 +5,7 @@
         <file>qml/EmitterRangeRings.qml</file>
         <file>qml/MapToolbar.qml</file>
         <file>qml/RWRingsCanvas.qml</file>
+        <file>qml/MeasureTool.qml</file>
         <file>icons/emitter.png</file>
         <file>icons/Fighter.png</file>
         <file>icons/EmitterMarker.png</file>

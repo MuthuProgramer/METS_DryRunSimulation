@@ -25,8 +25,12 @@ Rectangle {
     property string flightName: "MIG29K"
     property bool flightNameShown: false   // toggled by clicking the aircraft
 
-    // Cinematic "fly-to" — animate zoom changes (e.g. the initial fit) smoothly
+    // Cinematic "fly-to" — animate zoom changes (e.g. the initial fit) smoothly.
+    // Guarded by _animateZoom so resetView() can silently snap the tracked zoom
+    // to the user's current view before animating back to the default fit.
+    property bool _animateZoom: true
     Behavior on mapZoom {
+        enabled: root._animateZoom
         NumberAnimation { duration: 1400; easing.type: Easing.InOutCubic }
     }
 
@@ -74,6 +78,38 @@ Rectangle {
         return true
     }
 
+    // Home / "reset view" — called by the toolbar Home button. After the user
+    // pans or wheel-zooms the map, QtLocation writes mapView.center/zoomLevel
+    // directly, which BREAKS the `center: _mapCenter` / `zoomLevel: _mapZoom`
+    // bindings (and _userInteracted is set, stopping auto-fit). This restores
+    // the default view and hands control back to those reactive bindings:
+    //   1. re-enable auto-fit,
+    //   2. snap the tracked mapZoom to the map's CURRENT zoom without animating
+    //      (so restoring the binding doesn't cause a visible jump),
+    //   3. re-establish the center/zoom bindings,
+    //   4. recompute the default fit — mapZoom's Behavior then animates the map
+    //      smoothly from the user's zoom back to the default.
+    function resetView() {
+        _userInteracted = false
+
+        // (2) sync tracked zoom to the live view, with the Behavior suppressed
+        _animateZoom = false
+        mapZoom = mapView.zoomLevel
+        _animateZoom = true
+
+        // (3) reconnect the reactive bindings the gestures had overridden
+        mapView.zoomLevel = Qt.binding(function() { return mapView._mapZoom })
+        mapView.center    = Qt.binding(function() { return mapView._mapCenter })
+
+        // (4) recompute default center/zoom → animates via the mapZoom Behavior
+        if (!fitToFlightPath()) {
+            // No flight path yet: fall back to the configured default location.
+            mapLat  = 13.0827
+            mapLng  = 80.2707
+            mapZoom = 6.0
+        }
+    }
+
     // Auto-fit is debounced: every viewport size change restarts the timer, so
     // the fit only runs ~after the QQuickWidget has settled to its final size
     // and the map is ready. Without this the map applies the centre against a
@@ -118,6 +154,55 @@ Rectangle {
     property bool autoAlignActive: false
     property bool autoBearingActive: false
     property color fillColor: "transparent"
+
+    // ============================================================
+    // DISTANCE MEASUREMENT STATE (driven by the "measure distance"
+    // toolbar button). The user clicks two points on the map; a marker
+    // is dropped at each, a line joins them, and the geodesic distance
+    // is shown at the midpoint.
+    //   - measurePointA : first clicked coordinate  (marker "A")
+    //   - measurePointB : second clicked coordinate (marker "B")
+    //   - measureCursor : live pointer position — rubber-bands the line
+    //                     and live distance AFTER A is placed but BEFORE
+    //                     B is clicked.
+    // Click sequence: 1st click sets A, 2nd sets B (result frozen), a
+    // 3rd click starts a fresh measurement from a new A.
+    // ============================================================
+    property var measurePointA: null
+    property var measurePointB: null
+    property var measureCursor: null
+
+    // Far end of the measurement line: the fixed point B once placed,
+    // otherwise the live cursor while the user is still choosing B.
+    property var measureEnd: measurePointB ? measurePointB
+                                           : (measurePointA ? measureCursor : null)
+
+    // Geodesic distance A→end in metres (0 until both ends exist).
+    // distanceTo() is QGeoCoordinate's great-circle distance, so this is
+    // true ground distance, independent of zoom/projection.
+    property real measureMeters: (measurePointA && measureEnd)
+                                 ? measurePointA.distanceTo(measureEnd) : 0
+
+    // Midpoint of the A→end geodesic — where the distance badge is anchored.
+    // (walk half the distance from A along the bearing A→end.)
+    property var measureMid: (measurePointA && measureEnd && measureMeters > 0)
+        ? measurePointA.atDistanceAndAzimuth(measureMeters / 2,
+                                             measurePointA.azimuthTo(measureEnd))
+        : null
+
+    // Format a metre distance as "850 m" or "12.34 km".
+    function fmtDistance(m) {
+        if (m <= 0) return ""
+        return (m < 1000) ? (m.toFixed(0) + " m") : ((m / 1000).toFixed(2) + " km")
+    }
+
+    // Clear any in-progress / completed measurement (used when the tool is
+    // toggled on or off, so it always starts from a clean slate).
+    function clearMeasurement() {
+        measurePointA = null
+        measurePointB = null
+        measureCursor = null
+    }
 
     // Currently hovered emitter (set by emitter delegates) → drives the tooltip overlay
     property var hoverEmitter: null
@@ -622,6 +707,55 @@ Rectangle {
         property var _ringCenter: flightController.isFlying ? flightController.aircraftPosition : (flightController.flightPath.length > 0 ? flightController.flightPath[0] : QtPositioning.coordinate(mapLat, mapLng))
 
         // --------------------------------------------------------
+        // LAYER 7: DISTANCE MEASUREMENT
+        //   • Visuals (line, A/B markers, distance badge) → MeasureTool.qml
+        //   • Input (click → coordinate) → measureMouseArea (below)
+        // The tool reads the measure* state defined near the top of the file.
+        // --------------------------------------------------------
+        MeasureTool {
+            active:       root.measureModeActive
+            pointA:       root.measurePointA
+            pointB:       root.measurePointB
+            endCoord:     root.measureEnd
+            midCoord:     root.measureMid
+            distanceText: root.fmtDistance(root.measureMeters)
+            fallback:     QtPositioning.coordinate(mapLat, mapLng)
+        }
+
+        // Click / hover capture for the measure tool. It is enabled ONLY in
+        // measure mode, so the map's normal pan/zoom gestures are untouched the
+        // rest of the time. mapView.toCoordinate() converts the pixel position
+        // of the click into a geographic coordinate.
+        MouseArea {
+            id: measureMouseArea
+            anchors.fill: parent
+            z: 9000                                   // above the map content
+            enabled: root.measureModeActive
+            hoverEnabled: root.measureModeActive
+            cursorShape: Qt.CrossCursor
+
+            onClicked: {
+                var c = mapView.toCoordinate(Qt.point(mouse.x, mouse.y))
+                if (!root.measurePointA || root.measurePointB) {
+                    // nothing started yet, OR the previous measurement is
+                    // complete → begin a fresh one from this point (A)
+                    root.measurePointA = c
+                    root.measurePointB = null
+                    root.measureCursor = c
+                } else {
+                    // A already placed → this click fixes B and freezes the result
+                    root.measurePointB = c
+                }
+            }
+
+            // While choosing B, follow the pointer so the line + distance update live
+            onPositionChanged: {
+                if (root.measurePointA && !root.measurePointB)
+                    root.measureCursor = mapView.toCoordinate(Qt.point(mouse.x, mouse.y))
+            }
+        }
+
+        // --------------------------------------------------------
         // COORDINATE ANIMATION (utility)
         // --------------------------------------------------------
         CoordinateAnimation
@@ -646,6 +780,97 @@ Rectangle {
     }
 
     // ============================================================
+    // MEASURE CARD — Google-Earth-style panel shown while the measure
+    // tool is active. Shows the running distance, tells the user what to
+    // click next, and offers Reset (clear the two points, keep measuring)
+    // and Done (leave the tool).
+    // ============================================================
+    Rectangle {
+        id: measureCard
+        visible: root.measureModeActive
+        z: 500
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 18
+        radius: 8
+        color: "#ee101b2e"
+        border.color: "#ffd54a"
+        border.width: 1
+        width: measureCol.implicitWidth + 28
+        height: measureCol.implicitHeight + 18
+
+        Column {
+            id: measureCol
+            anchors.centerIn: parent
+            spacing: 6
+
+            // Title + big distance readout
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 10
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "MEASURE"; color: "#ffd54a"
+                    font.pixelSize: 11; font.bold: true; font.letterSpacing: 1
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    color: "#ffffff"; font.pixelSize: 16; font.bold: true
+                    // "—" until a distance exists, then live/final distance covered
+                    text: root.measureMeters > 0 ? root.fmtDistance(root.measureMeters) : "—"
+                }
+            }
+
+            // Step instruction
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: "#bcd0e8"; font.pixelSize: 10
+                text: !root.measurePointA ? "Click the first point on the map"
+                      : (!root.measurePointB ? "Click the second point"
+                                             : "Measurement complete")
+            }
+
+            // Action buttons: Reset (clear points) and Done (exit tool)
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 8
+
+                // --- Reset: clears the two markers but stays in measure mode ---
+                Rectangle {
+                    width: resetTxt.implicitWidth + 22; height: 26; radius: 5
+                    color: resetMouse.containsMouse ? "#3a2a00" : "#241a00"
+                    border.color: "#ffd54a"; border.width: 1
+                    Text {
+                        id: resetTxt; anchors.centerIn: parent; text: "Reset"
+                        color: "#ffd54a"; font.pixelSize: 11; font.bold: true
+                    }
+                    MouseArea {
+                        id: resetMouse; anchors.fill: parent
+                        hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                        onClicked: root.clearMeasurement()
+                    }
+                }
+
+                // --- Done: clears and turns the measure tool off ---
+                Rectangle {
+                    width: doneTxt.implicitWidth + 22; height: 26; radius: 5
+                    color: doneMouse.containsMouse ? "#16273f" : "#0e1a2b"
+                    border.color: "#2b6e8f"; border.width: 1
+                    Text {
+                        id: doneTxt; anchors.centerIn: parent; text: "Done"
+                        color: "#cfe3ff"; font.pixelSize: 11; font.bold: true
+                    }
+                    MouseArea {
+                        id: doneMouse; anchors.fill: parent
+                        hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                        onClicked: { root.measureModeActive = false; root.clearMeasurement() }
+                    }
+                }
+            }
+        }
+    }
+
+    // ============================================================
     // MAP TOOLBAR (right side) — slides in/out via the toggle button
     // ============================================================
     property bool toolbarVisible: true
@@ -653,7 +878,7 @@ Rectangle {
     MapToolbar {
         id: mapToolbar
         anchors.top: parent.top
-        anchors.topMargin: 60
+        anchors.topMargin: 160        // leaves room for the compass badge above it
         x: root.toolbarVisible ? (parent.width - width - 12) : parent.width
         Behavior on x { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
 
@@ -668,11 +893,18 @@ Rectangle {
         // Emitter button toggles BOTH the emitter icons and their range rings.
         // Qualify with root. — an unqualified name would hit the toolbar's own
         // same-named property instead of MapView's (which the layers read).
+        // Home: snap the map back to the default fitted view (see resetView()).
+        onHomeClicked: root.resetView()
         onMapLayersClicked: mapLayersPopup.open()
         onEmitterLocationClicked: root.emittersVisible = !root.emittersVisible
         onLobHistoryClicked: root.lobHistoryVisible = !root.lobHistoryVisible
         onAutoAlignClicked: root.autoAlignActive = !root.autoAlignActive
-        onMeasureDistanceClicked: root.measureModeActive = !root.measureModeActive
+        // Measure tool: flip the mode and always start from a clean slate
+        // (clears any markers/line whether we are turning it on or off).
+        onMeasureDistanceClicked: {
+            root.measureModeActive = !root.measureModeActive
+            root.clearMeasurement()
+        }
         onRangeRingsClicked: root.aircraftRingsVisible = !root.aircraftRingsVisible
         onAutoBearingClicked: root.autoBearingActive = !root.autoBearingActive
 
@@ -703,7 +935,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.rightMargin: 12
-        anchors.topMargin: 22
+        anchors.topMargin: 120
         opacity: 0.95
         // subtle hover feedback
         color: toggleMouse.containsMouse ? "#243352" : "#16213e"
@@ -726,6 +958,98 @@ Rectangle {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: root.toolbarVisible = !root.toolbarVisible   // toggle show/hide
+        }
+    }
+
+    // ============================================================
+    // COMPASS / DIRECTION INDICATOR — right side, sitting ABOVE the map
+    // toolbar with a gap. A simple, static north-up compass image (N
+    // points up, matching the fixed N/E/S/W range rings). It does NOT
+    // spin on its own; the only motion is a one-shot spin + zoom that
+    // plays when the pointer hovers over it.
+    // ============================================================
+    Rectangle {
+        id: compass
+        z: 200
+        width: 70
+        height: 70
+        radius: width / 2
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.rightMargin: 20         // horizontally centred over the 50px toolbar
+        anchors.topMargin: 10
+        color: "#16213e"
+        opacity: 0.97
+        border.width: compassHover.containsMouse ? 2 : 1
+        border.color: compassHover.containsMouse ? "#39d98a" : "#2b6e8f"
+
+        // Hover-only reaction: grow a little and recolour the rim. No idle motion.
+        scale: compassHover.containsMouse ? 1.18 : 1.0
+        Behavior on scale        { NumberAnimation { duration: 200; easing.type: Easing.OutBack } }
+        Behavior on border.color { ColorAnimation  { duration: 200 } }
+
+        // Static compass rose (ring + cardinal ticks + red north needle + "N").
+        // Painted on a Canvas so the whole rose can spin as ONE image on hover.
+        Canvas {
+            id: compassImg
+            anchors.fill: parent
+            onPaint: {
+                var ctx = getContext("2d");
+                var w = width, h = height, cx = w / 2, cy = h / 2;
+                var R = Math.min(cx, cy) - 5;
+                ctx.clearRect(0, 0, w, h);
+
+                // outer ring
+                ctx.strokeStyle = "rgba(127,178,217,0.6)";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke();
+
+                // cardinal ticks (N/E/S/W)
+                for (var a = 0; a < 360; a += 90) {
+                    var rad = a * Math.PI / 180, ux = Math.sin(rad), uy = -Math.cos(rad);
+                    ctx.beginPath();
+                    ctx.moveTo(cx + ux * (R - 6), cy + uy * (R - 6));
+                    ctx.lineTo(cx + ux * R, cy + uy * R);
+                    ctx.strokeStyle = "#7fb2d9"; ctx.lineWidth = 2; ctx.stroke();
+                }
+
+                // needle — red north half (points up), light south half (down)
+                var nlen = R - 9, nw = 6;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - nlen); ctx.lineTo(cx - nw, cy); ctx.lineTo(cx + nw, cy); ctx.closePath();
+                ctx.fillStyle = "#ff5a4d"; ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(cx, cy + nlen); ctx.lineTo(cx - nw, cy); ctx.lineTo(cx + nw, cy); ctx.closePath();
+                ctx.fillStyle = "#9db4d0"; ctx.fill();
+
+                // hub
+                ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 2 * Math.PI);
+                ctx.fillStyle = "#cfe3ff"; ctx.fill();
+
+                // "N" marker at the top
+                ctx.fillStyle = "#ff5a4d";
+                ctx.font = "bold 10px sans-serif";
+                ctx.textAlign = "center"; ctx.textBaseline = "middle";
+                ctx.fillText("N", cx, cy - R + 6);
+            }
+        }
+
+        // One-shot spin of the whole rose on hover-in (returns to north-up).
+        NumberAnimation {
+            id: compassSpin
+            target: compassImg
+            property: "rotation"
+            from: 0; to: 360
+            duration: 700
+            easing.type: Easing.OutCubic
+        }
+
+        MouseArea {
+            id: compassHover
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onEntered: compassSpin.restart()
         }
     }
 
@@ -837,6 +1161,82 @@ Rectangle {
             text: "−"
             font.pixelSize: 14; font.bold: true
             onClicked: mapView.zoomLevel = Math.max(mapView.zoomLevel - 1, mapView.minimumZoomLevel)
+        }
+    }
+
+    // ============================================================
+    // FULL-SCREEN TOGGLE (bottom-right corner) — VLC-style.
+    // Clicking it hides ALL surrounding Qt widgets (docks, toolbars,
+    // menu bar, status bar) and shows the window full-screen so the map
+    // fills the entire screen; clicking again restores the original
+    // layout. The actual show/hide is done in C++ (dp_aspj_map::
+    // DP_ToggleFullScreen), reached here through the "dpAspjMap" context
+    // property. The local "mapFullScreen" flag only drives the icon
+    // (expand vs. shrink brackets).
+    // ============================================================
+    Rectangle {
+        id: fsButton
+        z: 300
+        width: 34
+        height: 34
+        radius: 6
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.rightMargin: 12
+        anchors.bottomMargin: 12
+        color: fsMouse.containsMouse ? "#243352" : "#16213e"
+        border.color: "#2b6e8f"
+        border.width: 1
+        opacity: 0.95
+
+        // Tracks the on/off state so the icon can flip; repaint when it changes.
+        property bool mapFullScreen: false
+        onMapFullScreenChanged: fsIcon.requestPaint()
+
+        // Vector icon: four "expand" corner brackets normally, four "shrink"
+        // brackets (pulled toward the centre) while full-screen.
+        Canvas {
+            id: fsIcon
+            anchors.fill: parent
+            anchors.margins: 9
+            onPaint: {
+                var ctx = getContext("2d")
+                var w = width, h = height
+                ctx.clearRect(0, 0, w, h)
+                ctx.strokeStyle = "#cfe3ff"
+                ctx.lineWidth = 2
+                ctx.lineCap = "round"
+                ctx.lineJoin = "round"
+
+                var m = 1, L = w * 0.42          // edge inset and bracket arm length
+                if (!fsButton.mapFullScreen) {
+                    // EXPAND — corner brackets hugging the four OUTER corners
+                    ctx.beginPath(); ctx.moveTo(m, m + L);     ctx.lineTo(m, m);       ctx.lineTo(m + L, m);       ctx.stroke()   // top-left
+                    ctx.beginPath(); ctx.moveTo(w - m - L, m); ctx.lineTo(w - m, m);   ctx.lineTo(w - m, m + L);   ctx.stroke()   // top-right
+                    ctx.beginPath(); ctx.moveTo(m, h - m - L); ctx.lineTo(m, h - m);   ctx.lineTo(m + L, h - m);   ctx.stroke()   // bottom-left
+                    ctx.beginPath(); ctx.moveTo(w - m - L, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - L); ctx.stroke() // bottom-right
+                } else {
+                    // SHRINK — corner brackets pulled INWARD (arms face the corners)
+                    var d = w * 0.32             // inset of each bracket corner from the edge
+                    ctx.beginPath(); ctx.moveTo(d, m);     ctx.lineTo(d, d);       ctx.lineTo(m, d);       ctx.stroke()   // top-left
+                    ctx.beginPath(); ctx.moveTo(w - d, m); ctx.lineTo(w - d, d);   ctx.lineTo(w - m, d);   ctx.stroke()   // top-right
+                    ctx.beginPath(); ctx.moveTo(d, h - m); ctx.lineTo(d, h - d);   ctx.lineTo(m, h - d);   ctx.stroke()   // bottom-left
+                    ctx.beginPath(); ctx.moveTo(w - d, h - m); ctx.lineTo(w - d, h - d); ctx.lineTo(w - m, h - d); ctx.stroke() // bottom-right
+                }
+            }
+        }
+
+        MouseArea {
+            id: fsMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: {
+                // Flip the icon, then ask C++ to hide/show the surrounding widgets.
+                fsButton.mapFullScreen = !fsButton.mapFullScreen
+                if (typeof dpAspjMap !== "undefined" && dpAspjMap)
+                    dpAspjMap.DP_ToggleFullScreen()
+            }
         }
     }
 
