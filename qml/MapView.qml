@@ -25,11 +25,21 @@ Rectangle {
     property string flightName: "MIG29K"
     property bool flightNameShown: false   // toggled by clicking the aircraft
 
-    // Cinematic "fly-to" — animate zoom changes (e.g. the initial fit) smoothly.
-    // Guarded by _animateZoom so resetView() can silently snap the tracked zoom
-    // to the user's current view before animating back to the default fit.
+    // Cinematic "fly-to" — animate BOTH the pan (mapLat/mapLng → center) and
+    // the zoom, so a fit glides the whole view like the initial load. All
+    // three share the _animateZoom guard so resetView() can silently snap the
+    // tracked values to the user's current view first (no visible jump), then
+    // re-enable the Behaviors and animate to the new fit.
     property bool _animateZoom: true
     Behavior on mapZoom {
+        enabled: root._animateZoom
+        NumberAnimation { duration: 1400; easing.type: Easing.InOutCubic }
+    }
+    Behavior on mapLat {
+        enabled: root._animateZoom
+        NumberAnimation { duration: 1400; easing.type: Easing.InOutCubic }
+    }
+    Behavior on mapLng {
         enabled: root._animateZoom
         NumberAnimation { duration: 1400; easing.type: Easing.InOutCubic }
     }
@@ -92,9 +102,14 @@ Rectangle {
     function resetView() {
         _userInteracted = false
 
-        // (2) sync tracked zoom to the live view, with the Behavior suppressed
+        // (2) sync the tracked zoom AND centre to the live view, with the
+        //     Behaviors suppressed — restoring the bindings in (3) is then a
+        //     no-op visually, and the fit in (4) animates pan + zoom together
+        //     from exactly where the user left the map.
         _animateZoom = false
         mapZoom = mapView.zoomLevel
+        mapLat  = mapView.center.latitude
+        mapLng  = mapView.center.longitude
         _animateZoom = true
 
         // (3) reconnect the reactive bindings the gestures had overridden
@@ -116,17 +131,50 @@ Rectangle {
     // transient size and only corrects on the first user scroll. Auto-fit stops
     // once the user pans/zooms.
     property bool _userInteracted: false
+
+    // When true, the next fitTimer tick performs a full CINEMATIC refit via
+    // resetView() (rebind center/zoom + animated fly-to) instead of a plain
+    // in-place fit. Set whenever a NEW flight path arrives — both the initial
+    // auto-load and every CSV loaded later from the Load Settings dialog — so
+    // the map always flies to the new path exactly like the first load.
+    property bool _cinematicFitPending: false
+
     Timer {
         id: fitTimer
         interval: 250
         repeat: false
-        onTriggered: root.fitToFlightPath()
+        // Dispatch: a pending cinematic request wins over the plain fit.
+        onTriggered: {
+            if (root._cinematicFitPending) {
+                root._cinematicFitPending = false
+                root.resetView()          // restores bindings, then animated fly-to
+            } else {
+                root.fitToFlightPath()    // plain fit (viewport-settle refits)
+            }
+        }
     }
+
+    // Plain debounced fit — used for viewport-settle refits (width/height
+    // changes) and emitter-only loads. Deliberately does NOTHING once the
+    // user has panned/zoomed: a resize must not steal the view they chose.
     function _scheduleFit() {
         if (_userInteracted)
             return
         if (mapView.width > 0 && mapView.height > 0)
             fitTimer.restart()
+    }
+
+    // Cinematic refit request — called when a NEW flight path is loaded.
+    // Unlike _scheduleFit() this ignores _userInteracted: loading a new path
+    // must always fly the map to it, even if the user had already panned or
+    // zoomed (resetView() reconnects the center/zoom bindings the gestures
+    // broke, so the animated fit is visible again).
+    function _scheduleCinematicFit() {
+        _cinematicFitPending = true
+        if (mapView.width > 0 && mapView.height > 0)
+            fitTimer.restart()
+        // else: the flag stays pending and is consumed by the fit that runs
+        // once the viewport gets its real size (onWidth/HeightChanged).
     }
 
     Component.onCompleted: {
@@ -137,10 +185,12 @@ Rectangle {
         _scheduleFit()
     }
 
-    // Refit whenever a new flight path is loaded
+    // Fly to every newly loaded flight path with the same cinematic move/zoom
+    // as the initial load — this fires for the startup auto-load AND for any
+    // waypoints CSV loaded later from the Load Settings dialog.
     Connections {
         target: flightController
-        function onFlightPathChanged() { root._scheduleFit() }
+        function onFlightPathChanged() { root._scheduleCinematicFit() }
     }
 
     // Toolbar toggle states (synced with C++ if needed)
@@ -732,7 +782,10 @@ Rectangle {
             z: 9000                                   // above the map content
             enabled: root.measureModeActive
             hoverEnabled: root.measureModeActive
-            cursorShape: Qt.CrossCursor
+            // NOTE: a MouseArea's cursorShape applies even while the area is
+            // DISABLED, so this must be conditional — otherwise the crosshair
+            // covers the whole map all the time, not just in measure mode.
+            cursorShape: root.measureModeActive ? Qt.CrossCursor : Qt.ArrowCursor
 
             onClicked: {
                 var c = mapView.toCoordinate(Qt.point(mouse.x, mouse.y))
@@ -963,10 +1016,9 @@ Rectangle {
 
     // ============================================================
     // COMPASS / DIRECTION INDICATOR — right side, sitting ABOVE the map
-    // toolbar with a gap. A simple, static north-up compass image (N
-    // points up, matching the fixed N/E/S/W range rings). It does NOT
-    // spin on its own; the only motion is a one-shot spin + zoom that
-    // plays when the pointer hovers over it.
+    // toolbar with a gap. A simple, fully STATIC north-up compass image
+    // (N points up, matching the fixed N/E/S/W range rings). No idle
+    // motion and no hover motion — it never spins or scales.
     // ============================================================
     Rectangle {
         id: compass
@@ -980,16 +1032,10 @@ Rectangle {
         anchors.topMargin: 10
         color: "#16213e"
         opacity: 0.97
-        border.width: compassHover.containsMouse ? 2 : 1
-        border.color: compassHover.containsMouse ? "#39d98a" : "#2b6e8f"
-
-        // Hover-only reaction: grow a little and recolour the rim. No idle motion.
-        scale: compassHover.containsMouse ? 1.18 : 1.0
-        Behavior on scale        { NumberAnimation { duration: 200; easing.type: Easing.OutBack } }
-        Behavior on border.color { ColorAnimation  { duration: 200 } }
+        border.width: 1
+        border.color: "#2b6e8f"
 
         // Static compass rose (ring + cardinal ticks + red north needle + "N").
-        // Painted on a Canvas so the whole rose can spin as ONE image on hover.
         Canvas {
             id: compassImg
             anchors.fill: parent
@@ -1034,23 +1080,6 @@ Rectangle {
             }
         }
 
-        // One-shot spin of the whole rose on hover-in (returns to north-up).
-        NumberAnimation {
-            id: compassSpin
-            target: compassImg
-            property: "rotation"
-            from: 0; to: 360
-            duration: 700
-            easing.type: Easing.OutCubic
-        }
-
-        MouseArea {
-            id: compassHover
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onEntered: compassSpin.restart()
-        }
     }
 
     // ============================================================

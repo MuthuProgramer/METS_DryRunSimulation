@@ -155,6 +155,9 @@ void CLoadSettings::on_pb_loadSettings_clicked()
     //GetEmitterRelativeParameters(&g_SDP_ASPJ_Handle.m_sWaypointsLatLon, g_SDP_ASPJ_Handle.m_sEmitterLatLon, &g_SDP_ASPJ_Handle.m_sEmitDetWithinRange);
     Calculate_TotalDistance_And_RelParam(&g_SDP_ASPJ_Handle.m_sWaypointsLatLon, g_SDP_ASPJ_Handle.m_sEmitterLatLon, &g_SDP_ASPJ_Handle.m_sEmitDetWithinRange);
 
+    /// - Remember the loaded CSVs in the input config so the next application
+    ///   start is redirected to these same files
+    DP_SaveInputCsvConfig(waypointsFile, emittersFile);
 
     accept();
 }

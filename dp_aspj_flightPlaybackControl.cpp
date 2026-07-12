@@ -20,53 +20,175 @@
 #include <QPushButton>
 #include <QSlider>
 #include <QLabel>
-#include <QStyle>
 #include <QPropertyAnimation>
+#include <QPolygonF>
 #include <QIcon>
 #include <QPixmap>
 #include <QPainter>
 
 /*!
- *  \fn     static QIcon makeRepeatIcon(const QColor &color, int size)
- *  \brief  Draws the classic media-player "repeat" icon (rounded loop + two
- *          arrowheads) into a QIcon, so it renders identically on all platforms.
+ *  \enum   E_TRANSPORT_GLYPH
+ *  \brief  The media-transport glyphs that can be hand-drawn into an icon.
+ */
+enum E_TRANSPORT_GLYPH
+{
+    E_GLYPH_PREV = 0,   /*!< skip to previous waypoint (bar + two left triangles) */
+    E_GLYPH_PLAY,       /*!< start / resume (right-pointing triangle)             */
+    E_GLYPH_PAUSE,      /*!< pause (two vertical bars)                            */
+    E_GLYPH_STOP,       /*!< stop and reset (square)                              */
+    E_GLYPH_NEXT,       /*!< skip to next waypoint (two right triangles + bar)    */
+    E_GLYPH_REPEAT      /*!< loop / repeat (rounded loop + two arrowheads)        */
+};
+
+/*!
+ *  \fn     static QPixmap renderTransportGlyph(E_TRANSPORT_GLYPH glyph, const QColor &color, int size)
+ *  \brief  Hand-draws one media-transport glyph into a transparent pixmap with
+ *          QPainter (same technique for every button, like the repeat icon), so
+ *          all transport icons render identically on every platform/style —
+ *          none of them depend on QStyle::standardIcon() or the active theme.
  *
- *  \param [in] color : Stroke colour of the icon.
+ *  \param [in] glyph : Which transport glyph to draw.
+ *  \param [in] color : Fill/stroke colour of the glyph.
  *  \param [in] size  : Pixmap size in pixels.
  *
  *  \author Sriram J
- *  \date   03 July 2026
+ *  \date   09 July 2026
  *
- *  \retval : The rendered repeat icon.
+ *  \retval : The rendered glyph pixmap.
  */
-static QIcon makeRepeatIcon(const QColor &color, int size = 64)
+static QPixmap renderTransportGlyph(E_TRANSPORT_GLYPH glyph, const QColor &color, int size = 64)
 {
     QPixmap pm(size, size);
+    const qreal s = size;
     pm.fill(Qt::transparent);
     QPainter p(&pm);
     p.setRenderHint(QPainter::Antialiasing, true);
-    QPen pen(color, size * 0.09);
-    pen.setCapStyle(Qt::RoundCap);
-    pen.setJoinStyle(Qt::RoundJoin);
-    p.setPen(pen);
-    p.setBrush(Qt::NoBrush);
+    p.setPen(Qt::NoPen);
+    p.setBrush(color);
 
-    QRectF loop(size * 0.16, size * 0.28, size * 0.68, size * 0.44);
-    qreal rr = loop.height() / 2.0;
-    p.drawRoundedRect(loop, rr, rr);
+    switch (glyph)
+    {
+    case E_GLYPH_PLAY:
+    {
+        p.drawPolygon(QPolygonF() << QPointF(s * 0.32, s * 0.20)
+                                  << QPointF(s * 0.32, s * 0.80)
+                                  << QPointF(s * 0.84, s * 0.50));
+        break;
+    }
+    case E_GLYPH_PAUSE:
+    {
+        p.drawRoundedRect(QRectF(s * 0.28, s * 0.22, s * 0.14, s * 0.56), s * 0.04, s * 0.04);
+        p.drawRoundedRect(QRectF(s * 0.58, s * 0.22, s * 0.14, s * 0.56), s * 0.04, s * 0.04);
+        break;
+    }
+    case E_GLYPH_STOP:
+    {
+        p.drawRoundedRect(QRectF(s * 0.26, s * 0.26, s * 0.48, s * 0.48), s * 0.08, s * 0.08);
+        break;
+    }
+    case E_GLYPH_PREV:
+    {
+        p.drawRoundedRect(QRectF(s * 0.18, s * 0.24, s * 0.10, s * 0.52), s * 0.03, s * 0.03);
+        p.drawPolygon(QPolygonF() << QPointF(s * 0.58, s * 0.24)
+                                  << QPointF(s * 0.58, s * 0.76)
+                                  << QPointF(s * 0.32, s * 0.50));
+        p.drawPolygon(QPolygonF() << QPointF(s * 0.86, s * 0.24)
+                                  << QPointF(s * 0.86, s * 0.76)
+                                  << QPointF(s * 0.60, s * 0.50));
+        break;
+    }
+    case E_GLYPH_NEXT:
+    {
+        p.drawPolygon(QPolygonF() << QPointF(s * 0.14, s * 0.24)
+                                  << QPointF(s * 0.14, s * 0.76)
+                                  << QPointF(s * 0.40, s * 0.50));
+        p.drawPolygon(QPolygonF() << QPointF(s * 0.42, s * 0.24)
+                                  << QPointF(s * 0.42, s * 0.76)
+                                  << QPointF(s * 0.68, s * 0.50));
+        p.drawRoundedRect(QRectF(s * 0.72, s * 0.24, s * 0.10, s * 0.52), s * 0.03, s * 0.03);
+        break;
+    }
+    case E_GLYPH_REPEAT:
+    default:
+    {
+        // stroked (not filled) glyph: rounded loop + two arrowheads
+        QPen pen(color, s * 0.09);
+        pen.setCapStyle(Qt::RoundCap);
+        pen.setJoinStyle(Qt::RoundJoin);
+        p.setPen(pen);
+        p.setBrush(Qt::NoBrush);
 
-    qreal a = size * 0.13;
-    // top edge → right-pointing arrowhead
-    QPointF t(loop.left() + loop.width() * 0.60, loop.top());
-    p.drawLine(t, t + QPointF(-a, -a));
-    p.drawLine(t, t + QPointF(-a,  a));
-    // bottom edge → left-pointing arrowhead
-    QPointF b(loop.left() + loop.width() * 0.40, loop.bottom());
-    p.drawLine(b, b + QPointF(a, -a));
-    p.drawLine(b, b + QPointF(a,  a));
+        QRectF loop(s * 0.16, s * 0.28, s * 0.68, s * 0.44);
+        qreal rr = loop.height() / 2.0;
+        p.drawRoundedRect(loop, rr, rr);
+
+        qreal a = s * 0.13;
+        // top edge → right-pointing arrowhead
+        QPointF t(loop.left() + loop.width() * 0.60, loop.top());
+        p.drawLine(t, t + QPointF(-a, -a));
+        p.drawLine(t, t + QPointF(-a,  a));
+        // bottom edge → left-pointing arrowhead
+        QPointF b(loop.left() + loop.width() * 0.40, loop.bottom());
+        p.drawLine(b, b + QPointF(a, -a));
+        p.drawLine(b, b + QPointF(a,  a));
+        break;
+    }
+    }
 
     p.end();
-    return QIcon(pm);
+    return pm;
+}
+
+/*!
+ *  \fn     static QIcon makeTransportIcon(E_TRANSPORT_GLYPH glyph, const QColor &color, int size)
+ *  \brief  Wraps one hand-drawn transport glyph into a QIcon.
+ *
+ *  \param [in] glyph : Which transport glyph to draw.
+ *  \param [in] color : Fill/stroke colour of the glyph.
+ *  \param [in] size  : Pixmap size in pixels.
+ *
+ *  \author Sriram J
+ *  \date   09 July 2026
+ *
+ *  \retval : The rendered icon.
+ */
+static QIcon makeTransportIcon(E_TRANSPORT_GLYPH glyph, const QColor &color, int size = 64)
+{
+    return QIcon(renderTransportGlyph(glyph, color, size));
+}
+
+/*!
+ *  \fn     static QString makeButtonStyle(const QColor &base, const QColor &hover,
+ *                                         const QColor &pressed, const QColor &border,
+ *                                         const QColor &text)
+ *  \brief  Composes the pill-style transport-button stylesheet from explicit
+ *          colour values. The returned sheet is meant to be set DIRECTLY on a
+ *          button: a widget's own stylesheet always outranks any stylesheet
+ *          inherited from an ancestor (e.g. the MainWindow theme, Charcoal.qss),
+ *          so these colours can never be overridden by a theme.
+ *
+ *  \param [in] base    : Idle background colour.
+ *  \param [in] hover   : Background colour while hovered.
+ *  \param [in] pressed : Background colour while pressed.
+ *  \param [in] border  : Border colour.
+ *  \param [in] text    : Text/icon foreground colour.
+ *
+ *  \author Sriram J
+ *  \date   09 July 2026
+ *
+ *  \retval : The composed stylesheet string.
+ */
+static QString makeButtonStyle(const QColor &base, const QColor &hover,
+                               const QColor &pressed, const QColor &border,
+                               const QColor &text)
+{
+    return QStringLiteral(
+        "QPushButton { background:%1; color:%5; border:1px solid %4;"
+        " border-radius:8px; padding:6px 12px; font-weight:bold; }"
+        "QPushButton:hover { background:%2; }"
+        "QPushButton:pressed { background:%3; }"
+        "QPushButton:disabled { background:#2a2e3c; color:#666666; }")
+        .arg(base.name(), hover.name(), pressed.name(), border.name(), text.name());
 }
 
 /*!
@@ -134,42 +256,14 @@ void CDP_FlightPlaybackControl::buildUi()
 
     QWidget *bar = new QWidget(this);
     bar->setObjectName(QStringLiteral("flightControlBar"));
-    // A plain QWidget won't paint its stylesheet background under some styles
-    // (e.g. native Windows) unless this attribute is set.
-    bar->setAttribute(Qt::WA_StyledBackground, true);
-    // IMPORTANT: every selector is scoped under "#flightControlBar" so these
-    // rules out-specify the application theme (e.g. Charcoal.qss applies a
-    // generic "QPushButton { background-color:#455364 }" on the MainWindow,
-    // which cascades into this dock). A bare "QPushButton" selector here has
-    // the SAME specificity as the theme's and gets overridden on some
-    // platforms/styles — hence the buttons appeared un-coloured on Linux while
-    // looking fine on Windows. The "#flightControlBar" id prefix guarantees a
-    // higher specificity, so the transport bar keeps its colours everywhere.
-    bar->setStyleSheet(QStringLiteral(
-        "#flightControlBar { background:#2c3142; }"
-        // visible transport buttons
-        "#flightControlBar QPushButton { background:#3a3f52; color:#ffffff; border:1px solid #4a5068; border-radius:8px; padding:6px 12px; font-weight:bold; }"
-        "#flightControlBar QPushButton:hover { background:#4a5068; }"
-        "#flightControlBar QPushButton:pressed { background:#5a6280; }"
-        "#flightControlBar QPushButton:disabled { background:#2a2e3c; color:#666666; }"
-        // accent play/pause button
-        "#flightControlBar QPushButton#playButton { background:#3fa7ff; border-color:#3fa7ff; }"
-        "#flightControlBar QPushButton#playButton:hover { background:#5cb6ff; }"
-        "#flightControlBar QPushButton#playButton:pressed { background:#2f8fe0; }"
-        // loop button turns green + glows when active
-        "#flightControlBar QPushButton#loopButton:checked { background:#19e3b1; border-color:#19e3b1; color:#08131f; }"
-        "#flightControlBar QPushButton#loopButton:checked:hover { background:#3ff0c4; }"
-        // slider styling
-        "#flightControlBar QSlider::groove:horizontal { height:6px; background:#4a5068; border-radius:3px; }"
-        "#flightControlBar QSlider::sub-page:horizontal {"
-        " background:qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #3fa7ff, stop:1 #6ad0ff);"
-        " border-radius:3px; }"
-        "#flightControlBar QSlider::handle:horizontal { width:14px; margin:-5px 0; background:#ffffff;"
-        " border:2px solid #3fa7ff; border-radius:8px; }"
-        "#flightControlBar QSlider::handle:horizontal:hover { background:#eaf6ff; }"
-        // progress label
-        "#flightControlBar QLabel { color:#ffffff; font:600 11px 'monospace'; }"
-    ));
+    // No stylesheet (and no background) on the bar itself: the dock body is
+    // painted by the application theme's "QDockWidget" rule (e.g. Charcoal.qss
+    // background-color:#19232D), so this dock always matches the other docks
+    // in whatever theme is active. Each control below carries its OWN
+    // stylesheet with explicit colours — a widget's own stylesheet always
+    // outranks any inherited theme stylesheet, so the theme can never
+    // override the transport colours (the old bar-level "#flightControlBar"
+    // scoped sheet lost that fight on some platform/Qt combinations).
 
     // Guarantee the dock always has a usable size so a dock-area splitter can
     // never collapse it to zero height/width (which would make it "not appear").
@@ -185,11 +279,18 @@ void CDP_FlightPlaybackControl::buildUi()
     m_btnNext = new QPushButton(bar);
     m_btnLoop = new QPushButton(bar);
 
-    QStyle *s = style();
-    m_btnPrev->setIcon(s->standardIcon(QStyle::SP_MediaSkipBackward));
-    m_btnStop->setIcon(s->standardIcon(QStyle::SP_MediaStop));
-    m_btnNext->setIcon(s->standardIcon(QStyle::SP_MediaSkipForward));
-    m_btnLoop->setIcon(makeRepeatIcon(QColor("#ffffff")));   // media-player repeat icon
+    // Every icon is hand-drawn with QPainter
+    // instead of QStyle::standardIcon(), so no platform style or application
+    // theme can change how the transport buttons look.
+    m_btnPrev->setIcon(makeTransportIcon(E_GLYPH_PREV, QColor("#ffffff")));
+    m_btnStop->setIcon(makeTransportIcon(E_GLYPH_STOP, QColor("#ffffff")));
+    m_btnNext->setIcon(makeTransportIcon(E_GLYPH_NEXT, QColor("#ffffff")));
+    // Loop icon carries both check states: white when off, dark ink when the
+    // button is checked (green fill), so the glyph stays readable in both.
+    QIcon loopIcon;
+    loopIcon.addPixmap(renderTransportGlyph(E_GLYPH_REPEAT, QColor("#ffffff")), QIcon::Normal, QIcon::Off);
+    loopIcon.addPixmap(renderTransportGlyph(E_GLYPH_REPEAT, QColor("#08131f")), QIcon::Normal, QIcon::On);
+    m_btnLoop->setIcon(loopIcon);
     m_btnLoop->setCheckable(true);                            // toggle: loop until stopped
     m_btnLoop->setObjectName(QStringLiteral("loopButton"));
     // m_btnPlay icon is set by updatePlayButton() based on flight state.
@@ -203,6 +304,23 @@ void CDP_FlightPlaybackControl::buildUi()
         b->setFlat(true);
     }
 
+    // Explicit colours, composed at runtime and set on each button directly
+    // (own stylesheet == theme-proof, see comment above).
+    const QString qsBtnStyle = makeButtonStyle(
+        QColor("#3a3f52"), QColor("#4a5068"), QColor("#5a6280"),
+        QColor("#4a5068"), QColor("#ffffff"));
+    m_btnPrev->setStyleSheet(qsBtnStyle);
+    m_btnStop->setStyleSheet(qsBtnStyle);
+    m_btnNext->setStyleSheet(qsBtnStyle);
+    // accent-filled play/pause button
+    m_btnPlay->setStyleSheet(makeButtonStyle(
+        QColor("#3fa7ff"), QColor("#5cb6ff"), QColor("#2f8fe0"),
+        QColor("#3fa7ff"), QColor("#ffffff")));
+    // loop button: base style + turns green while active
+    m_btnLoop->setStyleSheet(qsBtnStyle + QStringLiteral(
+        "QPushButton:checked { background:#19e3b1; border:1px solid #19e3b1; color:#08131f; }"
+        "QPushButton:checked:hover { background:#3ff0c4; }"));
+
     m_btnPrev->setToolTip(tr("Previous waypoint"));
     m_btnPlay->setToolTip(tr("Play / Pause flight"));
     m_btnStop->setToolTip(tr("Stop and reset to start"));
@@ -212,10 +330,23 @@ void CDP_FlightPlaybackControl::buildUi()
     m_progressSlider = new QSlider(Qt::Horizontal, bar);
     m_progressSlider->setRange(0, 1000); // 0.1% resolution over 0..100%
     m_progressSlider->setToolTip(tr("Seek along flight path"));
+    // Own stylesheet, same theme-proof reasoning as the buttons.
+    m_progressSlider->setStyleSheet(QStringLiteral(
+        "QSlider::groove:horizontal { height:6px; background:#4a5068; border-radius:3px; }"
+        "QSlider::sub-page:horizontal {"
+        " background:qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #3fa7ff, stop:1 #6ad0ff);"
+        " border-radius:3px; }"
+        "QSlider::handle:horizontal { width:14px; margin:-5px 0; background:#ffffff;"
+        " border:2px solid #3fa7ff; border-radius:8px; }"
+        "QSlider::handle:horizontal:hover { background:#eaf6ff; }"));
 
     m_progressLabel = new QLabel(QStringLiteral("0%"), bar);
     m_progressLabel->setMinimumWidth(40);
     m_progressLabel->setAlignment(Qt::AlignCenter);
+    // Font only — the text colour comes from the theme so the label stays
+    // readable on light and dark dock backgrounds alike.
+    m_progressLabel->setStyleSheet(QStringLiteral(
+        "QLabel { font:600 11px 'monospace'; }"));
 
     // Row 1: progress (kept ABOVE the buttons)
     QHBoxLayout *progRow = new QHBoxLayout();
@@ -339,9 +470,10 @@ void CDP_FlightPlaybackControl::setController(CDP_FlightController *in_pcControl
 void CDP_FlightPlaybackControl::updatePlayButton()
 {
     /// - Show the pause icon while flying, the play icon otherwise
+    ///   (hand-drawn, same method as every other transport icon)
     const bool flying = m_controller && m_controller->isFlying();
-    m_btnPlay->setIcon(style()->standardIcon(
-        flying ? QStyle::SP_MediaPause : QStyle::SP_MediaPlay));
+    m_btnPlay->setIcon(makeTransportIcon(
+        flying ? E_GLYPH_PAUSE : E_GLYPH_PLAY, QColor("#ffffff")));
 }
 
 /*!

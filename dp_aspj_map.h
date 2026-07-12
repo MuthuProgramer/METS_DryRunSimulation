@@ -30,6 +30,31 @@ namespace Ui {
 class dp_aspj_map;
 }
 
+/**
+ *  \brief      Reads the startup waypoint/emitter CSV paths from the input
+ *              config file (Inputs/DP_InputFiles.ini). Missing file or keys
+ *              fall back to the Tamil Nadu defaults, and the config file is
+ *              (re)written so it always exists for the user to edit — change
+ *              the paths in it and the next startup loads those CSVs instead.
+ *  \param[out] out_qsWaypointsCsv : Waypoints CSV path to load on startup.
+ *  \param[out] out_qsEmittersCsv  : Emitters CSV path to load on startup.
+ *  \author     Sriram J
+ *  \date       12 July 2026
+ */
+void DP_ReadInputCsvConfig(QString &out_qsWaypointsCsv, QString &out_qsEmittersCsv);
+
+/**
+ *  \brief      Saves the given waypoint/emitter CSV paths into the input config
+ *              file so the NEXT application start loads the same files (called
+ *              after a successful manual load from the Load Settings dialog).
+ *              Empty arguments leave the corresponding stored path unchanged.
+ *  \param[in]  in_qsWaypointsCsv : Waypoints CSV path to remember (or empty).
+ *  \param[in]  in_qsEmittersCsv  : Emitters CSV path to remember (or empty).
+ *  \author     Sriram J
+ *  \date       12 July 2026
+ */
+void DP_SaveInputCsvConfig(const QString &in_qsWaypointsCsv, const QString &in_qsEmittersCsv);
+
 /*!
  *  \class  dp_aspj_map
  *  \brief  Qt widget that hosts the QML map view and wires it to the C++ models.

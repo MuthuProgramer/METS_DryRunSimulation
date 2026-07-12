@@ -7094,8 +7094,8 @@ dp_aspj_flightPlaybackControl.o: dp_aspj_flightPlaybackControl.cpp dp_aspj_comm.
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSlider \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLabel \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStyle \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QPropertyAnimation \
+		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPolygonF \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QIcon \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QPixmap
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_aspj_flightPlaybackControl.o dp_aspj_flightPlaybackControl.cpp
@@ -8158,13 +8158,6 @@ dp_aspj_loadsettings.o: dp_aspj_loadsettings.cpp dp_aspj_loadsettings.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
 		ui_cloadsettings.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QHBoxLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QHeaderView \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLabel \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSpacerItem \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTableWidget \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QFileDialog \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSpinBox \
 		/usr/include/x86_64-linux-gnu/qt5/QtCore/QFile \
@@ -8699,11 +8692,6 @@ dp_aspj_map.o: dp_aspj_map.cpp dp_aspj_comm.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
 		ui_dp_aspj_map.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGridLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QHeaderView \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QScrollArea \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTableWidget \
 		/usr/include/x86_64-linux-gnu/qt5/QtQuick/QtQuick \
 		/usr/include/x86_64-linux-gnu/qt5/QtQuick/QtQuickDepends \
 		/usr/include/x86_64-linux-gnu/qt5/QtQml/QtQml \
@@ -8825,7 +8813,8 @@ dp_aspj_map.o: dp_aspj_map.cpp dp_aspj_comm.h \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QToolBar \
 		/usr/include/x86_64-linux-gnu/qt5/QtGui/QShowEvent \
 		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMenuBar \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStatusBar
+		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QStatusBar \
+		/usr/include/x86_64-linux-gnu/qt5/QtCore/QSettings
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_aspj_map.o dp_aspj_map.cpp
 
 dp_rwr_flight_display.o: dp_rwr_flight_display.cpp dp_aspj_comm.h \
@@ -9355,15 +9344,7 @@ dp_rwr_flight_display.o: dp_rwr_flight_display.cpp dp_aspj_comm.h \
 		DP_LocationFixing_Pro.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
-		ui_dp_rwr_flight_display.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGridLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGroupBox \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLabel \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLineEdit \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QRadioButton \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSpacerItem
+		ui_dp_rwr_flight_display.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_rwr_flight_display.o dp_rwr_flight_display.cpp
 
 dp_rwr_flight_display_draw_functions.o: dp_rwr_flight_display_draw_functions.cpp dp_rwr_flight_display.h \
@@ -9893,15 +9874,7 @@ dp_rwr_flight_display_draw_functions.o: dp_rwr_flight_display_draw_functions.cpp
 		DP_LocationFixing_Pro.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
-		ui_dp_rwr_flight_display.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGridLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGroupBox \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLabel \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLineEdit \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QRadioButton \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QSpacerItem
+		ui_dp_rwr_flight_display.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_rwr_flight_display_draw_functions.o dp_rwr_flight_display_draw_functions.cpp
 
 dp_rwr_polarplot_power_vs_doa.o: dp_rwr_polarplot_power_vs_doa.cpp dp_aspj_comm.h \
@@ -10431,14 +10404,7 @@ dp_rwr_polarplot_power_vs_doa.o: dp_rwr_polarplot_power_vs_doa.cpp dp_aspj_comm.
 		DP_LocationFixing_Pro.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
-		ui_dp_rwr_polarplot_power_vs_doa.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGridLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGroupBox \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLabel \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QLineEdit \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QPushButton \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QRadioButton
+		ui_dp_rwr_polarplot_power_vs_doa.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dp_rwr_polarplot_power_vs_doa.o dp_rwr_polarplot_power_vs_doa.cpp
 
 dp_spline_interpolation.o: dp_spline_interpolation.cpp dp_spline_interpolation.h \
@@ -12561,15 +12527,7 @@ mainwindow.o: mainwindow.cpp mainwindow.h \
 		DP_LocationFixing_Pro.h \
 		DP_EmitterRelParam.h \
 		dp_aspj_flightPlaybackControl.h \
-		ui_mainwindow.h \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QAction \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QApplication \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QGridLayout \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QHeaderView \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMenuBar \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTabWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTableWidget \
-		/usr/include/x86_64-linux-gnu/qt5/QtWidgets/QTextBrowser
+		ui_mainwindow.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o mainwindow.cpp
 
 DP_LocationFixing_Pro_posix.o: DP_LocationFixing_Pro_posix.cpp dp_aspj_comm.h \
